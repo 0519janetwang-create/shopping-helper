@@ -82,14 +82,17 @@
         </div>
         <div>
           <h1 class="text-lg sm:text-xl font-black tracking-tight">彰師大 - 生活採買助手</h1>
-          <p class="text-[11px] sm:text-xs text-teal-100/90">行前預算規劃 · 10家通路比價 · 返校1km防漏 · 收據OCR記憶價</p>
+          <p class="text-[11px] sm:text-xs text-teal-100/90">行前預算規劃 · 10家通路比價 · 返校1km推播 · 收據記價</p>
         </div>
       </div>
 
-      <div class="flex items-center gap-2 text-xs">
+      <div class="flex items-center gap-1.5 text-xs">
+        <button type="button" onclick="requestNotificationPermission()" id="top-notify-btn" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-amber-400/90 hover:bg-amber-300 text-slate-900 font-bold shadow-xs transition-all">
+          🔔 開啟通知
+        </button>
         <button type="button" onclick="initGPS()" id="gps-status-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/20 transition-all">
           <span id="gps-dot" class="w-2 h-2 rounded-full bg-amber-300 animate-pulse"></span>
-          <span id="gps-pill-text">📡 GPS 連線中...</span>
+          <span id="gps-pill-text">GPS 連線中...</span>
         </button>
         <div id="header-campus-badge" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-teal-900/50 border border-white/15 font-bold">
           ⛰️ 寶山校區
@@ -379,7 +382,7 @@
         </div>
         <div class="bg-white rounded-xl p-3.5 border border-slate-200 text-xs space-y-1">
           <div class="font-bold text-slate-800">🧾 結帳保留明細聯</div>
-          <p class="text-slate-500">到第四步可直接拍照或上傳收據，自動幫您劃掉商品並記住這次的實買價格！</p>
+          <p class="text-slate-500">到第四步可直接拍照或上傳收據，自動辨識劃掉商品並記憶實買價！</p>
         </div>
       </div>
 
@@ -407,11 +410,14 @@
               <i data-lucide="radar" class="w-5 h-5 text-rose-500"></i>
               即時 GPS 導航與「返校 1 公里」防漏警戒圈
             </h2>
-            <p class="text-[11px] text-slate-500">紅色圓圈為您的返校校區 1km 範圍；回家前進入圈內仍有未買商品將自動彈窗提醒</p>
+            <p class="text-[11px] text-slate-500">紅色圓圈為您的返校校區 1km 範圍；回家前進入圈內仍有未買商品將同步觸發彈窗與手機推播通知</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="testGeofencePopup()" class="text-xs px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold">
+              🚨 測試提醒
+            </button>
             <button type="button" onclick="recenterMap()" class="text-xs px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold">
-              🎯 重新置中
+              🎯 置中
             </button>
             <div id="step4-gmap-buttons" class="flex flex-wrap items-center gap-1.5"></div>
           </div>
@@ -437,7 +443,7 @@
         <div id="leaflet-map" class="w-full h-64 sm:h-72 rounded-xl border border-slate-200"></div>
       </div>
 
-      <!-- 實戰核對清單 & 雙軌收據 OCR -->
+      <!-- 實戰核對清單 & 收據自動劃掉記價（免設定、一點開就能用） -->
       <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -445,11 +451,10 @@
               <i data-lucide="scan-line" class="w-5 h-5 text-accent-600"></i>
               實戰核對清單 ＆ 收據自動劃掉記價
             </h2>
-            <p class="text-[11px] text-slate-500">辨識完成將自動劃掉已買商品、更新實際價格並記憶供下次使用</p>
+            <p class="text-[11px] text-slate-500">免設定、一點開即可拍照或選擇照片，自動劃掉商品並記憶實買價</p>
           </div>
 
           <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
-            <!-- 雙軌上傳：直接開相機拍照 vs 從相簿選擇照片 -->
             <input type="file" id="receipt-camera-input" accept="image/*" capture="environment" class="hidden" onchange="handleReceiptUpload(event)" />
             <input type="file" id="receipt-gallery-input" accept="image/*" class="hidden" onchange="handleReceiptUpload(event)" />
 
@@ -466,13 +471,13 @@
           </div>
         </div>
 
-        <!-- 精簡 OCR 狀態條（不顯示雜亂原始偵測文字） -->
+        <!-- 精簡辨識狀態條 -->
         <div id="ocr-status-card" class="hidden rounded-xl p-3 bg-slate-50 border border-slate-200 flex items-center justify-between gap-2 text-xs">
           <div id="ocr-status-title" class="font-bold text-slate-700 flex items-center gap-2"></div>
           <div id="ocr-progress-text" class="font-bold text-brand-700"></div>
         </div>
 
-        <!-- 誤判保險提示橫幅（提供一鍵復原） -->
+        <!-- 誤判保險提示橫幅（一鍵復原） -->
         <div id="ocr-undo-banner" class="hidden rounded-xl p-3 bg-emerald-50 border border-emerald-200 flex flex-wrap items-center justify-between gap-2 text-xs text-emerald-900">
           <div id="ocr-undo-text" class="font-bold"></div>
           <button type="button" onclick="undoLastReceiptMatch()" class="px-3 py-1 bg-white hover:bg-emerald-100 border border-emerald-300 text-emerald-800 rounded-lg font-bold">
@@ -491,7 +496,7 @@
           </div>
         </div>
 
-        <!-- 核對清單（支援雙店分站顯示） -->
+        <!-- 核對清單 -->
         <div id="step4-checklist-container" class="space-y-3"></div>
       </div>
 
@@ -626,7 +631,6 @@
       { id: 'walk', name: '步行/自行車', icon: '🏃', speedKmh: 8, bufferMin: 0, desc: '適合進德平地採買' }
     ];
 
-    // 10 家彰師大周邊通路（含品類價差係數與供貨品類）
     const STORES = [
       {
         id: 'pxmart_jinde', name: '全聯福利中心 彰化進德店', short: '全聯進德',
@@ -712,7 +716,7 @@
       { keywords: ['吐司', '麵包', '貝果'], price: 48, attr: 'normal', cat: 'food', synonyms: ['吐司', '麵包', '晨光', '義美', '貝果'] },
       { keywords: ['衛生紙', '抽取式', '捲筒'], price: 139, attr: 'heavy', cat: 'daily', synonyms: ['衛生紙', '抽取', '五月花', '舒潔', '春風', '得意', '倍潔雅'] },
       { keywords: ['濕紙巾', '柔濕巾'], price: 49, attr: 'normal', cat: 'daily', synonyms: ['濕紙巾', '柔濕巾', '舒潔', '康乃馨'] },
-      { keywords: ['洗衣精', '洗衣球', '洗衣粉'], price: 179, attr: 'heavy', cat: 'daily', synonyms: ['洗衣精', '洗衣球', '洗衣粉', '一匙靈', '白蘭', 'Ariel', 'Persil', '熊寶貝'] },
+      { keywords: ['洗衣精', '洗衣球', '洗衣粉'], price: 179, attr: 'heavy', cat: 'daily', synonyms: ['洗衣精', '洗衣球', '洗衣粉', '一匙靈', '白蘭', 'ariel', 'persil', '熊寶貝'] },
       { keywords: ['洗碗精'], price: 69, attr: 'heavy', cat: 'daily', synonyms: ['洗碗精', '沙拉脫', '泡舒', '白蘭'] },
       { keywords: ['垃圾袋'], price: 39, attr: 'normal', cat: 'daily', synonyms: ['垃圾袋', '清潔袋', '楓康', '妙潔'] },
       { keywords: ['洗髮精', '洗髮乳', '洗髮', '潤髮乳', '護髮'], price: 159, attr: 'heavy', cat: 'beauty', synonyms: ['洗髮', '洗髮精', '洗髮乳', '保濕洗髮', '阿葵亞', 'aquair', '潤髮', '護髮', '海倫仙度絲', '潘婷', '多芬', '花王', '逸萱秀'] },
@@ -742,8 +746,8 @@
       budget: 1000,
       transportId: 'scooter',
       selectedStoreId: 'pxmart_jinde',
-      dualStoreIds: null, // 若啟用雙店聯買，存放 [store1Id, store2Id]
-      items: [] // { id, name, qty, price, attr, cat, isEst, isFromReceipt, checked, assignedStoreId }
+      dualStoreIds: null,
+      items: []
     };
 
     let historyRecords = [];
@@ -783,7 +787,52 @@
     }
 
     // ==========================================
-    // 3. 輔助函式
+    // 3. 系統推播通知（頂部一鍵開啟）
+    // ==========================================
+    function updateNotifyButtonUI() {
+      const btn = document.getElementById('top-notify-btn');
+      if (!btn) return;
+      if (!('Notification' in window)) {
+        btn.textContent = '🔕 不支援通知';
+        btn.disabled = true;
+        btn.className = 'inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-white/15 text-teal-100/70 font-medium';
+        return;
+      }
+      if (Notification.permission === 'granted') {
+        btn.textContent = '🔔 通知已開啟';
+        btn.className = 'inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-emerald-400/90 text-slate-900 font-bold shadow-xs';
+      } else if (Notification.permission === 'denied') {
+        btn.textContent = '🔕 通知已封鎖';
+        btn.className = 'inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-rose-400/90 text-white font-bold';
+      } else {
+        btn.textContent = '🔔 開啟通知';
+        btn.className = 'inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold shadow-xs transition-all animate-pulse';
+      }
+    }
+
+    async function requestNotificationPermission() {
+      if (!('Notification' in window)) {
+        alert('您的瀏覽器目前不支援系統通知');
+        return;
+      }
+      try {
+        const perm = await Notification.requestPermission();
+        updateNotifyButtonUI();
+        if (perm === 'granted') {
+          sendSystemNotification('彰師大 - 生活採買助手', '✅ 通知已開啟！進入校區 1km 內若有未買商品將自動提醒您。');
+        }
+      } catch (e) {}
+    }
+
+    function sendSystemNotification(title, body) {
+      if (!('Notification' in window) || Notification.permission !== 'granted') return;
+      try {
+        new Notification(title, { body, tag: 'ncue-shopping-geofence' });
+      } catch (e) {}
+    }
+
+    // ==========================================
+    // 4. 輔助函式
     // ==========================================
     function escapeHtml(str) {
       return String(str)
@@ -814,7 +863,6 @@
 
     function lookupItemMeta(name) {
       const clean = name.trim().toLowerCase();
-      // 優先讀取個人收據歷史成交價
       for (const [k, v] of Object.entries(receiptPriceMemory)) {
         if (clean.includes(k) || k.includes(clean)) {
           const dict = PRICE_DICTIONARY.find(d => d.keywords.some(kw => clean.includes(kw)));
@@ -850,7 +898,7 @@
     }
 
     // ==========================================
-    // 4. 步驟切換與介面渲染
+    // 5. 步驟切換與介面渲染
     // ==========================================
     function goToStep(step) {
       state.currentStep = Math.max(1, Math.min(4, step));
@@ -914,17 +962,15 @@
     }
 
     // ==========================================
-    // 5. 第一步：校區、預算、清單與歷史紀錄
+    // 6. 第一步：校區、預算、清單與歷史紀錄
     // ==========================================
     function selectCampus(id) {
       state.campusId = id;
       gpsState.hasAlertedGeofence = false;
       saveState();
       renderStep1CampusUI();
-      if (state.currentStep === 4) {
-        initOrUpdateMap();
-        updateGeofenceStatus();
-      }
+      if (state.currentStep === 4) initOrUpdateMap();
+      updateGeofenceStatus();
     }
 
     function renderStep1CampusUI() {
@@ -1199,7 +1245,7 @@
     }
 
     // ==========================================
-    // 6. 第二步：交通工具、預算最佳化比價、雙店聯買
+    // 7. 第二步：交通工具、預算最佳化比價、雙店聯買
     // ==========================================
     function selectTransport(id) {
       state.transportId = id;
@@ -1224,7 +1270,6 @@
     function renderStep2() {
       const campus = getActiveCampus();
 
-      // 1. 交通工具按鈕
       document.getElementById('transport-buttons-grid').innerHTML = TRANSPORTS.map(t => {
         const active = t.id === state.transportId;
         return `
@@ -1238,7 +1283,6 @@
         `;
       }).join('');
 
-      // 2. 評估 10 間店價格與缺貨狀況
       const storeEvaluations = STORES.map(store => {
         let total = 0;
         let missing = 0;
@@ -1260,8 +1304,6 @@
 
       const bestSingle = storeEvaluations[0];
 
-      // 計算逐項最低價拆分（雙店聯買）
-      const itemBestMap = {};
       const storePickCount = {};
       state.items.forEach(it => {
         let bestP = Infinity;
@@ -1273,7 +1315,6 @@
             bestStoreId = s.id;
           }
         });
-        itemBestMap[it.id] = { storeId: bestStoreId, price: bestP === Infinity ? it.price : bestP };
         storePickCount[bestStoreId] = (storePickCount[bestStoreId] || 0) + 1;
       });
 
@@ -1355,7 +1396,6 @@
         `;
       }
 
-      // 3. 所有商家卡片
       document.getElementById('stores-grid').innerHTML = storeEvaluations.map((ev, idx) => {
         const active = !state.dualStoreIds && state.selectedStoreId === ev.store.id;
         return `
@@ -1389,7 +1429,7 @@
     }
 
     // ==========================================
-    // 7. 第三步：路線與拿取順序指引
+    // 8. 第三步：路線與拿取順序指引
     // ==========================================
     function renderStep3() {
       const busAlert = document.getElementById('bus-alert-banner');
@@ -1464,7 +1504,7 @@
     }
 
     // ==========================================
-    // 8. 第四步：地圖、GPS 返校 1km 警報、核對清單
+    // 9. 第四步：地圖、GPS 返校 1km 警報與推播通知
     // ==========================================
     function renderStep4() {
       const gmapContainer = document.getElementById('step4-gmap-buttons');
@@ -1517,7 +1557,7 @@
 
     function initGPS() {
       if (!navigator.geolocation) {
-        document.getElementById('gps-pill-text').textContent = '裝置不支援 GPS';
+        document.getElementById('gps-pill-text').textContent = '無 GPS';
         return;
       }
       if (gpsState.watchId !== null) navigator.geolocation.clearWatch(gpsState.watchId);
@@ -1527,15 +1567,15 @@
           gpsState.lng = pos.coords.longitude;
           gpsState.accuracy = Math.round(pos.coords.accuracy);
           document.getElementById('gps-dot').className = 'w-2 h-2 rounded-full bg-emerald-400';
-          document.getElementById('gps-pill-text').textContent = `📡 GPS 已連線 (±${gpsState.accuracy}m)`;
+          document.getElementById('gps-pill-text').textContent = `±${gpsState.accuracy}m`;
           if (state.currentStep === 4) {
             initOrUpdateMap();
-            updateGeofenceStatus();
           }
+          updateGeofenceStatus();
         },
         () => {
           document.getElementById('gps-dot').className = 'w-2 h-2 rounded-full bg-rose-400';
-          document.getElementById('gps-pill-text').textContent = 'GPS 無法取得（點此重試）';
+          document.getElementById('gps-pill-text').textContent = '重試 GPS';
         },
         { enableHighAccuracy: true, maximumAge: 5000, timeout: 10000 }
       );
@@ -1555,7 +1595,6 @@
       storeMarkers.forEach(m => mapInstance.removeLayer(m));
       storeMarkers = [];
 
-      // 校區中心紅點 + 1km 紅色防漏警戒圈
       campusMarker = L.circleMarker([campus.lat, campus.lng], {
         radius: 8, fillColor: '#e11d48', color: '#fff', weight: 2, fillOpacity: 1
       }).addTo(mapInstance).bindPopup(`🏠 返校終點：${campus.name}`);
@@ -1597,43 +1636,65 @@
       document.getElementById('geofence-popup-modal').classList.add('hidden');
     }
 
+    function testGeofencePopup() {
+      const campus = getActiveCampus();
+      const unchecked = state.items.filter(i => !i.checked);
+      const listText = unchecked.length > 0 ? unchecked.map(i => i.name).join('、') : '（目前無未買商品，此為測試提醒）';
+      const bodyText = `您距離「${campus.name}」不到 1 公里，尚未購買：${listText}`;
+      document.getElementById('geofence-popup-text').textContent = `【測試提醒】您距離「${campus.name}」不到 1 公里，回家前還有未購買的商品喔！`;
+      document.getElementById('geofence-popup-items').textContent = listText;
+      document.getElementById('geofence-popup-modal').classList.remove('hidden');
+      sendSystemNotification('🚨 返校防漏提醒！', bodyText);
+    }
+
     function updateGeofenceStatus() {
       const campus = getActiveCampus();
       const distDisplay = document.getElementById('live-distance-display');
       const alertBanner = document.getElementById('geofence-alert-banner');
-      document.getElementById('live-campus-label').textContent = `目前距離返校終點「${campus.name}」`;
+      if (document.getElementById('live-campus-label')) {
+        document.getElementById('live-campus-label').textContent = `目前距離返校終點「${campus.name}」`;
+      }
 
       if (gpsState.lat === null) {
-        distDisplay.textContent = '等待 GPS 定位...';
+        if (distDisplay) distDisplay.textContent = '等待 GPS 定位...';
         return;
       }
 
-      document.getElementById('live-gps-accuracy').textContent = `即時 GPS 追蹤中 (±${gpsState.accuracy}m)`;
-      document.getElementById('live-gps-coords').textContent = `${gpsState.lat.toFixed(5)}, ${gpsState.lng.toFixed(5)}`;
+      if (document.getElementById('live-gps-accuracy')) {
+        document.getElementById('live-gps-accuracy').textContent = `即時 GPS 追蹤中 (±${gpsState.accuracy}m)`;
+        document.getElementById('live-gps-coords').textContent = `${gpsState.lat.toFixed(5)}, ${gpsState.lng.toFixed(5)}`;
+      }
 
       const distKm = calcDistanceKm(gpsState.lat, gpsState.lng, campus.lat, campus.lng);
       const meters = Math.round(distKm * 1000);
-      distDisplay.innerHTML = `${meters >= 1000 ? distKm.toFixed(2) + ' 公里' : meters + ' 公尺'} ${meters <= 1000 ? '<span class="text-xs px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 font-bold ml-1">🚨 已進入 1km 內</span>' : ''}`;
+      if (distDisplay) {
+        distDisplay.innerHTML = `${meters >= 1000 ? distKm.toFixed(2) + ' 公里' : meters + ' 公尺'} ${meters <= 1000 ? '<span class="text-xs px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 font-bold ml-1">🚨 已進入 1km 內</span>' : ''}`;
+      }
 
       const unchecked = state.items.filter(i => !i.checked);
       if (meters <= 1000 && unchecked.length > 0) {
-        alertBanner.className = 'rounded-2xl p-4 sm:p-5 border-2 border-rose-500 bg-rose-50 text-rose-900 pulse-border';
-        alertBanner.classList.remove('hidden');
-        alertBanner.innerHTML = `<div class="font-bold text-sm">🚨 您已進入「${escapeHtml(campus.short)}」1 公里範圍內！尚有 <strong>${unchecked.length}</strong> 項未購買：${escapeHtml(unchecked.map(i => i.name).join('、'))}</div>`;
+        const listStr = unchecked.map(i => i.name).join('、');
+        if (alertBanner) {
+          alertBanner.className = 'rounded-2xl p-4 sm:p-5 border-2 border-rose-500 bg-rose-50 text-rose-900 pulse-border';
+          alertBanner.classList.remove('hidden');
+          alertBanner.innerHTML = `<div class="font-bold text-sm">🚨 您已進入「${escapeHtml(campus.short)}」1 公里範圍內！尚有 <strong>${unchecked.length}</strong> 項未購買：${escapeHtml(listStr)}</div>`;
+        }
 
         if (!gpsState.hasAlertedGeofence) {
           gpsState.hasAlertedGeofence = true;
-          document.getElementById('geofence-popup-text').textContent = `您距離「${campus.name}」僅約 ${meters} 公尺，回家前還有 ${unchecked.length} 項商品還沒買！`;
-          document.getElementById('geofence-popup-items').textContent = unchecked.map(i => i.name).join('、');
+          const msg = `您距離「${campus.name}」僅約 ${meters} 公尺，回家前還有 ${unchecked.length} 項商品還沒買！`;
+          document.getElementById('geofence-popup-text').textContent = msg;
+          document.getElementById('geofence-popup-items').textContent = listStr;
           document.getElementById('geofence-popup-modal').classList.remove('hidden');
+          sendSystemNotification('🚨 返校防漏提醒！', `${msg}（${listStr}）`);
         }
-      } else {
+      } else if (alertBanner) {
         alertBanner.classList.add('hidden');
       }
     }
 
     // ==========================================
-    // 9. 通用自適應收據 OCR（隱藏偵測細節）
+    // 10. 強化版離線收據 OCR（免 API Key、一點開就能用）
     // ==========================================
     function preprocessReceiptImage(file) {
       return new Promise((resolve) => {
@@ -1641,7 +1702,7 @@
         const url = URL.createObjectURL(file);
         img.onload = () => {
           const canvas = document.createElement('canvas');
-          const maxDim = 2000;
+          const maxDim = 2200;
           let w = img.width;
           let h = img.height;
           if (Math.max(w, h) > maxDim) {
@@ -1656,26 +1717,19 @@
           const imageData = ctx.getImageData(0, 0, w, h);
           const data = imageData.data;
 
-          // 自動動態範圍拉伸（適用各種紙質、過暗、過曝收據）
-          let minGray = 255, maxGray = 0, sumGray = 0;
+          let minGray = 255, maxGray = 0;
           const grays = new Uint8Array(w * h);
           for (let i = 0, p = 0; i < data.length; i += 4, p++) {
             const g = Math.round(0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]);
             grays[p] = g;
             if (g < minGray) minGray = g;
             if (g > maxGray) maxGray = g;
-            sumGray += g;
           }
-          const avgGray = sumGray / (w * h);
           const range = Math.max(1, maxGray - minGray);
-          const threshold = Math.max(60, Math.min(200, avgGray * 0.88));
-
           for (let i = 0; i < data.length; i += 4) {
-            const norm = ((grays[i >> 2] - minGray) / range) * 255;
-            let v;
-            if (norm < threshold - 18) v = 0;
-            else if (norm > threshold + 18) v = 255;
-            else v = Math.round(((norm - (threshold - 18)) / 36) * 255);
+            let norm = ((grays[i >> 2] - minGray) / range) * 255;
+            norm = (norm - 128) * 1.35 + 128;
+            const v = Math.max(0, Math.min(255, Math.round(norm)));
             data[i] = data[i + 1] = data[i + 2] = v;
           }
           ctx.putImageData(imageData, 0, 0);
@@ -1698,8 +1752,19 @@
         const itemLower = item.name.toLowerCase();
         const dict = PRICE_DICTIONARY.find(d => d.keywords.some(kw => itemLower.includes(kw)));
         const candidates = dict ? [itemLower, ...dict.synonyms.map(s => s.toLowerCase())] : [itemLower];
-        const hitLine = lines.find(l => candidates.some(c => l.toLowerCase().includes(c)));
-        if (hitLine || candidates.some(c => lowerText.includes(c))) {
+
+        let hitLine = lines.find(l => candidates.some(c => l.toLowerCase().includes(c)));
+        let isHit = Boolean(hitLine) || candidates.some(c => lowerText.includes(c));
+
+        if (!isHit && itemLower.length >= 2) {
+          const chars = itemLower.replace(/[精乳液包盒袋]/g, '').split('');
+          if (chars.length > 0) {
+            hitLine = lines.find(l => chars.some(ch => ch.length === 1 && l.includes(ch)));
+            if (hitLine) isHit = true;
+          }
+        }
+
+        if (isHit) {
           item.checked = true;
           matchedNames.push(item.name);
           if (hitLine) {
@@ -1760,15 +1825,15 @@
         });
         const ret = await worker.recognize(processed);
         await worker.terminate();
-
         const matched = applyReceiptMatching(ret.data.text || '');
+
         if (matched.length > 0) {
           statusTitle.innerHTML = `✅ 辨識完成`;
           progressText.textContent = `劃掉 ${matched.length} 項`;
           document.getElementById('ocr-undo-text').textContent = `✅ 已自動劃掉並更新：${matched.join('、')}`;
           undoBanner.classList.remove('hidden');
         } else {
-          statusTitle.innerHTML = `ℹ️ 辨識完成，未自動對應到未買品項，您可直接點選下方清單打勾`;
+          statusTitle.innerHTML = `ℹ️ 未自動對應到未買品項，建議平放擺正明細聯重拍或手動打勾`;
           progressText.textContent = '';
         }
         renderStep4Checklist();
@@ -1781,7 +1846,7 @@
     }
 
     // ==========================================
-    // 10. 「完成採買」結算確認小視窗
+    // 11. 「完成採買」結算確認小視窗
     // ==========================================
     function openCompleteModal() {
       const bought = state.items.filter(i => i.checked);
@@ -1849,7 +1914,7 @@
     }
 
     // ==========================================
-    // 11. 初始化
+    // 12. 初始化
     // ==========================================
     function initApp() {
       loadState();
@@ -1857,6 +1922,7 @@
       renderBudgetSection();
       renderShoppingList();
       renderHistoryList();
+      updateNotifyButtonUI();
       goToStep(state.currentStep || 1);
       initGPS();
       lucide.createIcons();
