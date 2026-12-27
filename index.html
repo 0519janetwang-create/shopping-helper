@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>彰師大寶山校區 - 生活採買助手</title>
+  <title>彰師大 - 生活採買助手</title>
 
   <!-- Google Fonts: Noto Sans TC & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -121,8 +121,8 @@
             <i data-lucide="shopping-bag" class="w-6 h-6 text-amber-300"></i>
           </div>
           <div>
-            <h1 class="text-base sm:text-xl font-bold tracking-tight">彰師大寶山校區 - 生活採買助手</h1>
-            <p class="text-[11px] sm:text-xs text-teal-100/90 mt-0.5">行前預算規劃 · 山路動線建議 · 1km即時GPS防漏 · 收據OCR核對</p>
+            <h1 class="text-base sm:text-xl font-bold tracking-tight">彰師大 - 生活採買助手</h1>
+            <p class="text-[11px] sm:text-xs text-teal-100/90 mt-0.5">行前預算規劃 · 跨店估價比較 · 返校1km防漏 · 收據OCR記憶價</p>
           </div>
         </div>
       </div>
@@ -193,18 +193,18 @@
     <!-- ========================================== -->
     <section id="step-content-1" class="step-panel fade-in space-y-5">
       
-      <!-- 1. 起點地址設定 & 2. 採買預算控制 -->
+      <!-- 1. 起點/返校校區設定 & 2. 採買預算控制 -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
         
-        <!-- 起點校區設定卡片 -->
+        <!-- 校區設定卡片 -->
         <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-3">
               <h2 class="text-base font-bold text-slate-800 flex items-center gap-2">
                 <span class="p-1.5 bg-brand-50 text-brand-600 rounded-lg"><i data-lucide="map-pin" class="w-4 h-4"></i></span>
-                起點地址設定
+                出發／返校校區設定
               </h2>
-              <span class="text-xs font-medium text-brand-700 bg-brand-50 px-2.5 py-1 rounded-full">雙校區快速切換</span>
+              <span class="text-xs font-medium text-brand-700 bg-brand-50 px-2.5 py-1 rounded-full">1km 返校防漏中心</span>
             </div>
 
             <div class="grid grid-cols-2 gap-2.5 mb-3">
@@ -213,7 +213,7 @@
                   <span class="font-bold text-sm">⛰️ 彰師大寶山校區</span>
                   <span id="check-campus-baoshan" class="w-4 h-4 rounded-full bg-brand-600 text-white flex items-center justify-center text-[10px]">✓</span>
                 </div>
-                <span class="text-[11px] opacity-80">師大路2號 · 預設起點</span>
+                <span class="text-[11px] opacity-80">師大路2號 · 預設校區</span>
               </button>
 
               <button type="button" onclick="selectCampus('jinde')" id="btn-campus-jinde" class="p-3.5 rounded-xl border-2 text-left transition-all flex flex-col justify-between gap-1.5">
@@ -282,7 +282,7 @@
               採買清單管理
               <span id="item-count-badge" class="text-xs bg-slate-100 text-slate-600 px-2.5 py-0.5 rounded-full font-semibold">0 項商品</span>
             </h2>
-            <p class="text-xs text-slate-500 mt-1">支援備忘錄批量貼上、自動估價與拿取屬性分類（影響第三步店內動線）。</p>
+            <p class="text-xs text-slate-500 mt-1">支援備忘錄批量貼上、自動記憶上次收據實買價（「記」徽章）與拿取屬性分類。</p>
           </div>
 
           <!-- 歷史紀錄操作鈕 -->
@@ -298,16 +298,19 @@
           </div>
         </div>
 
-        <!-- 歷史紀錄展開面板 (預設隱藏) -->
+        <!-- 歷史紀錄展開面板 -->
         <div id="history-drawer" class="hidden bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-3 fade-in">
           <div class="flex items-center justify-between">
-            <h3 class="text-sm font-bold text-slate-700 flex items-center gap-1.5">
-              <i data-lucide="clock" class="w-4 h-4 text-brand-600"></i>
-              已儲存的採買歷史紀錄
-            </h3>
-            <button type="button" onclick="toggleHistoryDrawer()" class="text-xs text-slate-400 hover:text-slate-600 px-2 py-1">關閉 ✕</button>
+            <div>
+              <h3 class="text-sm font-bold text-slate-700 flex items-center gap-1.5">
+                <i data-lucide="clock" class="w-4 h-4 text-brand-600"></i>
+                已儲存的採買歷史紀錄
+              </h3>
+              <p class="text-[11px] text-slate-500 mt-0.5">點擊紀錄可展開明細，自由勾選「加入已選項目」或「全部加入」（不會覆蓋目前清單）。</p>
+            </div>
+            <button type="button" onclick="toggleHistoryDrawer()" class="text-xs text-slate-400 hover:text-slate-600 px-2 py-1 shrink-0">關閉 ✕</button>
           </div>
-          <div id="history-list-container" class="space-y-2 max-h-60 overflow-y-auto"></div>
+          <div id="history-list-container" class="space-y-2.5 max-h-80 overflow-y-auto"></div>
         </div>
 
         <!-- 一鍵組合 (Presets) -->
@@ -315,7 +318,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
             <span class="text-xs font-bold text-slate-600 flex items-center gap-1.5">
               <i data-lucide="sparkles" class="w-3.5 h-3.5 text-accent-500"></i>
-              一鍵快速代入常見組合（點擊直接加入目前清單）：
+              一鍵快速代入常見組合（點擊追加至目前清單）：
             </span>
             <button type="button" onclick="clearAllItems()" class="text-xs text-rose-500 hover:text-rose-700 font-medium underline">清空全部清單</button>
           </div>
@@ -351,21 +354,21 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
             <label for="memo-import-input" class="text-sm font-extrabold text-brand-900 flex items-center gap-1.5">
               <span>📋 貼上備忘錄快速匯入</span>
-              <span class="text-[11px] font-bold bg-brand-600 text-white px-2 py-0.5 rounded-full">主力推薦 · 自動估價與分類</span>
+              <span class="text-[11px] font-bold bg-brand-600 text-white px-2 py-0.5 rounded-full">主力推薦 · 優先套用收據記憶價</span>
             </label>
             <span class="text-[11px] text-brand-700 font-medium">支援換行、頓號、逗號、空白分隔，自動解析數量（如 x2、3包）</span>
           </div>
 
           <textarea id="memo-import-input" rows="3"
-            placeholder="直接貼上 LINE 或手機備忘錄清單，例如：&#10;衛生紙*2、洗衣精、洗髮精、牙膏&#10;鮮奶 2瓶, 冷凍水餃, 延長線"
+            placeholder="直接貼上 LINE 或手機備忘錄清單，例如：&#10;衛生紙*2、洗衣精、洗髮精、洗面乳&#10;鮮奶 2瓶, 冷凍水餃, 延長線"
             class="w-full p-3 bg-white border border-brand-300 rounded-xl text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500 leading-relaxed"></textarea>
 
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
             <div class="flex flex-wrap items-center gap-1.5 text-[11px] text-slate-600">
-              <span class="font-bold text-slate-700">自動識別：</span>
-              <span class="bg-white px-2 py-0.5 rounded-md border border-slate-200">💡 內建日用品市場參考價</span>
-              <span class="bg-white px-2 py-0.5 rounded-md border border-slate-200">🏷️ 未收錄自動標記「估」</span>
-              <span class="bg-white px-2 py-0.5 rounded-md border border-slate-200">🧭 自動歸類常溫/重物/冷凍</span>
+              <span class="font-bold text-slate-700">估價優先序：</span>
+              <span class="bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-md border border-emerald-200 font-semibold">① 上次收據實買價「記」</span>
+              <span class="bg-white px-2 py-0.5 rounded-md border border-slate-200">② 內建市場參考價</span>
+              <span class="bg-amber-50 text-amber-800 px-2 py-0.5 rounded-md border border-amber-200">③ 預設價「估」</span>
             </div>
             <div class="flex items-center gap-2 shrink-0">
               <button type="button" onclick="document.getElementById('memo-import-input').value = ''"
@@ -392,7 +395,7 @@
           <form id="add-item-form" onsubmit="handleAddItem(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
             <div class="sm:col-span-4">
               <label class="block text-[11px] font-bold text-slate-600 mb-1">商品名稱 *</label>
-              <input type="text" id="new-item-name" required placeholder="例如：抽取式衛生紙"
+              <input type="text" id="new-item-name" required placeholder="例如：洗面乳"
                 class="w-full px-3 py-2.5 bg-white border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
             </div>
 
@@ -435,7 +438,7 @@
       <!-- 桌機版底部導覽按鈕 -->
       <div class="hidden sm:flex justify-end pt-2">
         <button type="button" onclick="goToStep(2)" class="inline-flex items-center gap-2 px-6 py-3 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl shadow-md hover:shadow-lg transition-all">
-          下一步：選擇交通與商家
+          下一步：交通與商家比價
           <i data-lucide="arrow-right" class="w-4 h-4"></i>
         </button>
       </div>
@@ -443,7 +446,7 @@
 
 
     <!-- ========================================== -->
-    <!-- 第二步：交通與商家（方案媒合）              -->
+    <!-- 第二步：交通與商家（方案媒合與跨店比價）    -->
     <!-- ========================================== -->
     <section id="step-content-2" class="step-panel hidden fade-in space-y-6">
       
@@ -453,10 +456,15 @@
             <span class="p-1.5 bg-brand-50 text-brand-600 rounded-lg"><i data-lucide="compass" class="w-5 h-5"></i></span>
             選擇本次採買交通工具
           </h2>
-          <p class="text-xs text-slate-500 mt-1">系統將依據您設定的出發校區與交通工具（寶山校區考量八卦山山路係數），動態估算前往各賣場的時間。</p>
+          <p class="text-xs text-slate-500 mt-1">系統將依據您設定的校區與交通工具（寶山校區考量山路繞行係數），動態估算前往各賣場的時間與跨店油錢成本。</p>
         </div>
 
         <div class="grid grid-cols-2 md:grid-cols-4 gap-3" id="transport-cards-grid"></div>
+      </div>
+
+      <!-- 一站式 vs 雙店聯買 智慧成本建議面板 -->
+      <div id="split-shopping-analysis-card" class="bg-gradient-to-br from-indigo-50/90 via-white to-teal-50/60 rounded-2xl p-5 border-2 border-indigo-200/80 shadow-sm space-y-3">
+        <!-- 由 JS 動態渲染 -->
       </div>
 
       <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80">
@@ -464,9 +472,9 @@
           <div>
             <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2">
               <span class="p-1.5 bg-accent-50 text-accent-600 rounded-lg"><i data-lucide="store" class="w-5 h-5"></i></span>
-              選擇目標採買商家（彰師大周邊精選）
+              選擇目標採買商家（各店預估價格比較）
             </h2>
-            <p class="text-xs text-slate-500 mt-1">出發校區：<strong id="step2-origin-label" class="text-brand-700">彰師大寶山校區</strong> · 交通方式：<strong id="step2-transport-label" class="text-accent-600">🛵 機車</strong></p>
+            <p class="text-xs text-slate-500 mt-1">出發校區：<strong id="step2-origin-label" class="text-brand-700">彰師大寶山校區</strong> · 交通方式：<strong id="step2-transport-label" class="text-accent-600">🛵 機車</strong> · 下方直接列出本單各品項預估價格與缺貨提示</p>
           </div>
         </div>
 
@@ -535,7 +543,7 @@
       <div class="bg-gradient-to-br from-teal-50 to-emerald-50/70 rounded-2xl p-5 border border-teal-200/80 shadow-2xs">
         <h3 class="text-base font-bold text-teal-900 flex items-center gap-2 mb-3.5">
           <span class="p-1.5 bg-teal-600 text-white rounded-lg"><i data-lucide="heart-handshake" class="w-4 h-4"></i></span>
-          彰師大寶山校區 · 貼心採買與山路安全叮嚀
+          彰師大 · 貼心採買與山路安全叮嚀
         </h3>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
           <div class="bg-white/90 p-3.5 rounded-xl border border-teal-100">
@@ -543,7 +551,7 @@
               <span>🛍️</span> 自備大環保袋與保冰袋
             </div>
             <p class="text-xs text-slate-600 leading-relaxed">
-              建議攜帶 1～2 個大容量耐用購物袋，若有購買冷凍水餃、鮮奶或家庭號冰淇淋，務必自備保冰袋應對回程上山車程。
+              建議攜帶 1～2 個大容量耐用購物袋，若有購買冷凍水餃、鮮奶或家庭號冰淇淋，務必自備保冰袋應對回程車程。
             </p>
           </div>
 
@@ -552,16 +560,16 @@
               <span>⛰️</span> 八卦山山路騎乘載重安全
             </div>
             <p class="text-xs text-slate-600 leading-relaxed">
-              師大路往返寶山校區坡度較陡且彎道多！<strong>重物（衛生紙串、洗衣精、大瓶保久乳）請穩固放置於機車腳踏板</strong>，切勿懸掛於左右手把以免龍頭偏移；下坡請善用前後煞車減速。
+              師大路往返寶山校區坡度較陡且彎道多！<strong>重物（衛生紙串、洗衣精、大瓶保久乳）請穩固放置於機車腳踏板</strong>，切勿懸掛於左右手把以免龍頭偏移。
             </p>
           </div>
 
           <div class="bg-white/90 p-3.5 rounded-xl border border-teal-100">
             <div class="font-bold text-sm text-slate-800 mb-1 flex items-center gap-1.5">
-              <span>🧾</span> 結帳準備收據 OCR 核對
+              <span>🧾</span> 結帳準備收據 OCR 記價
             </div>
             <p class="text-xs text-slate-600 leading-relaxed">
-              結帳時可索取電子發票證明聯或交易明細，下一步可使用內建「相機拍照 / 上傳收據 OCR」一鍵自動劃掉已買商品！
+              結帳時可索取電子發票明細，下一步拍照辨識不僅能自動劃掉商品，還能<strong>自動抓取實際成交價並記憶給下次使用</strong>！
             </p>
           </div>
         </div>
@@ -581,7 +589,7 @@
 
 
     <!-- ========================================== -->
-    <!-- 第四步：導航與實戰核對（出門實戰模式）      -->
+    <!-- 第四步：導航與實戰核對（返校 1km 防漏）      -->
     <!-- ========================================== -->
     <section id="step-content-4" class="step-panel hidden fade-in space-y-5">
 
@@ -592,10 +600,10 @@
           <div>
             <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2">
               <span class="p-1.5 bg-rose-50 text-rose-600 rounded-lg"><i data-lucide="radar" class="w-5 h-5"></i></span>
-              即時 GPS 導航與 1 公里防漏警戒圈
+              即時 GPS 導航與「返校 1 公里」防漏警戒圈
             </h2>
             <p class="text-xs text-slate-500 mt-0.5">
-              紅色圓圈為目標賣場周圍 <strong>1.0 公里（1000m）</strong>警戒範圍，進入範圍若仍有未買商品將自動發出提醒。
+              紅色圓圈為您的目的地（<strong id="map-campus-desc-name" class="text-slate-700">彰師大寶山校區</strong>）周圍 <strong>1.0 公里</strong>範圍，回家前進入此範圍若仍有未買商品將自動發出提醒！
             </p>
           </div>
 
@@ -609,7 +617,7 @@
             <a id="google-maps-link" href="#" target="_blank" rel="noopener noreferrer"
               class="inline-flex items-center gap-1.5 px-4 py-2.5 bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold rounded-xl shadow-xs transition-all">
               <i data-lucide="map" class="w-4 h-4 text-emerald-400"></i>
-              🗺️ 開啟 Google Maps 外部導航
+              🗺️ 導航前往目標賣場
             </a>
           </div>
         </div>
@@ -617,10 +625,10 @@
         <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
           <div class="md:col-span-6 flex items-center gap-3.5">
             <div id="distance-indicator-icon" class="w-12 h-12 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center shrink-0 font-bold">
-              <i data-lucide="navigation" class="w-6 h-6"></i>
+              <i data-lucide="home" class="w-6 h-6"></i>
             </div>
             <div>
-              <div class="text-xs font-semibold text-slate-500">目前距離「<span id="map-target-store-name" class="text-slate-700">目標賣場</span>」</div>
+              <div class="text-xs font-semibold text-slate-500">目前距離返校終點「<span id="map-target-campus-name" class="text-slate-700">彰師大寶山校區</span>」</div>
               <div class="flex flex-wrap items-baseline gap-2 mt-0.5">
                 <span id="live-distance-display" class="text-2xl font-extrabold text-slate-800">等待 GPS 定位...</span>
                 <span id="geofence-status-pill" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-600">尚未取得座標</span>
@@ -639,7 +647,7 @@
               </span>
             </div>
             <p id="gps-guidance-text" class="text-[11px] text-slate-500 leading-relaxed">
-              系統已於開啟網頁時自動請求裝置 GPS 定位權限，移動時將即時更新您的座標與 1km 防漏警戒圈狀態。
+              系統已於開啟網頁時自動請求裝置 GPS 定位權限，快回到校區時將自動提醒您尚未買齊的品項。
             </p>
           </div>
         </div>
@@ -651,41 +659,41 @@
               <span class="w-3 h-3 rounded-full bg-blue-600 inline-block border-2 border-white shadow-2xs"></span> 您的真實 GPS 位置
             </div>
             <div class="flex items-center gap-2 font-medium text-slate-700">
-              <span class="w-3 h-3 rounded-full bg-blue-500/20 border border-blue-400 inline-block"></span> GPS 精準度誤差範圍
+              <span class="w-3 h-3 rounded-full bg-amber-500 inline-block border-2 border-white shadow-2xs"></span> 目標採買賣場
             </div>
             <div class="flex items-center gap-2 font-medium text-slate-700">
-              <span class="w-3 h-3 rounded-full bg-rose-600 inline-block border-2 border-white shadow-2xs"></span> 目標採買賣場
+              <span class="w-3 h-3 rounded-full bg-rose-600 inline-block border-2 border-white shadow-2xs"></span> 返校終點（校區）
             </div>
             <div class="flex items-center gap-2 font-medium text-rose-600">
-              <span class="w-3 h-3 rounded-full bg-rose-500/30 border border-rose-500 inline-block"></span> 1.0 公里防漏警戒圈
+              <span class="w-3 h-3 rounded-full bg-rose-500/30 border border-rose-500 inline-block"></span> 返校 1.0km 防漏警戒圈
             </div>
           </div>
         </div>
       </div>
 
-      <!-- 下半部：真實收據拍照/上傳 OCR 掃描 + 實戰核對清單 -->
+      <!-- 下半部：真實收據拍照/上傳 OCR 掃描 (自動更新價格並記憶) + 實戰核對清單 -->
       <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 space-y-4">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-100 pb-4">
           <div>
             <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2">
               <span class="p-1.5 bg-brand-50 text-brand-600 rounded-lg"><i data-lucide="scan-line" class="w-5 h-5"></i></span>
-              實戰核對清單 & 收據自動劃掉（OCR）
+              實戰核對清單 & 收據自動劃掉記價（OCR）
             </h2>
-            <p class="text-xs text-slate-500 mt-0.5">點擊商品可直接打勾劃掉，或拍攝結帳收據（支援繁中＋英文辨識）自動比對核銷！</p>
+            <p class="text-xs text-slate-500 mt-0.5">掃描收據將自動劃掉已買商品、修正單價並記憶為下次匯入的參考價！</p>
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
-            <input type="file" id="receipt-file-input" accept="image/*" capture="environment" class="hidden" onchange="handleReceiptUpload(event)" />
+            <input type="file" id="receipt-file-input" accept="image/*" class="hidden" onchange="handleReceiptUpload(event)" />
 
             <button type="button" onclick="document.getElementById('receipt-file-input').click()"
               class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-3 bg-accent-600 hover:bg-accent-700 active:scale-[0.98] text-white text-xs sm:text-sm font-bold rounded-xl shadow-sm transition-all">
               <i data-lucide="camera" class="w-4 h-4"></i>
-              📷 拍照 / 上傳收據自動劃掉清單
+              📷 拍照 / 上傳收據劃掉並記價
             </button>
           </div>
         </div>
 
-        <!-- 誤判保險提示橫幅 (OCR 自動劃掉後顯示，支援查看原始文字與一鍵復原) -->
+        <!-- 誤判保險提示橫幅 -->
         <div id="ocr-insurance-banner" class="hidden rounded-2xl p-4 bg-amber-50 border-2 border-amber-400 text-amber-950 shadow-sm fade-in">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div class="flex items-start gap-2.5">
@@ -697,7 +705,7 @@
                   <button type="button" onclick="toggleOcrRawPanel()"
                     class="inline-flex items-center gap-1 px-2.5 py-1 bg-white hover:bg-amber-100 text-amber-800 border border-amber-300 rounded-lg font-bold transition-colors">
                     <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
-                    點此查看辨識原始文字
+                    查看辨識原始文字
                   </button>
                   <button type="button" onclick="undoLastOcrCheck()"
                     class="inline-flex items-center gap-1 px-2.5 py-1 bg-rose-600 hover:bg-rose-700 text-white rounded-lg font-bold shadow-2xs transition-colors">
@@ -713,7 +721,7 @@
           </div>
         </div>
 
-        <!-- OCR 辨識進度與結果預覽面板 (預設隱藏) -->
+        <!-- OCR 辨識進度與結果預覽面板 -->
         <div id="ocr-panel" class="hidden bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-3 fade-in">
           <div class="flex items-center justify-between">
             <span class="text-xs font-bold text-slate-700 flex items-center gap-2" id="ocr-status-title">
@@ -731,7 +739,7 @@
               <pre id="ocr-raw-text" class="text-xs text-slate-700 whitespace-pre-wrap font-mono bg-slate-50 p-2 rounded-lg max-h-36 overflow-y-auto"></pre>
             </div>
             <div class="bg-emerald-50/70 p-3 rounded-xl border border-emerald-200 flex flex-col justify-center">
-              <div class="text-[11px] font-bold text-emerald-800 mb-1">✅ 泛稱同義詞比對結果：</div>
+              <div class="text-[11px] font-bold text-emerald-800 mb-1">✅ 泛稱比對與價格更新結果：</div>
               <p id="ocr-match-summary" class="text-xs text-emerald-700 leading-relaxed"></p>
             </div>
           </div>
@@ -763,9 +771,9 @@
           <i data-lucide="arrow-left" class="w-4 h-4"></i>
           上一步：路線與指引
         </button>
-        <button type="button" onclick="goToStep(1)" class="inline-flex items-center gap-2 px-5 py-3 bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 font-bold rounded-xl transition-all">
-          <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
-          回到第一步編輯清單
+        <button type="button" onclick="completeShopping()" class="inline-flex items-center gap-2 px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-md hover:shadow-lg transition-all">
+          <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+          ✅ 完成採買
         </button>
       </div>
     </section>
@@ -836,13 +844,41 @@
     </div>
   </div>
 
+  <!-- 「完成採買」結算確認小視窗 (Modal) -->
+  <div id="checkout-modal" class="hidden fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border border-slate-200 fade-in space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+          <span class="p-1.5 bg-emerald-50 text-emerald-600 rounded-lg"><i data-lucide="check-circle-2" class="w-5 h-5"></i></span>
+          本次採買結算確認
+        </h3>
+        <button type="button" onclick="closeCheckoutModal()" class="text-slate-400 hover:text-slate-600 p-1">✕</button>
+      </div>
+
+      <div id="checkout-summary-body" class="space-y-3 text-sm">
+        <!-- 由 JS 動態填入花費、預算差額、路線與未買品項處理選項 -->
+      </div>
+
+      <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+        <button type="button" onclick="closeCheckoutModal()" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl">
+          取消（繼續採買）
+        </button>
+        <button type="button" onclick="confirmCompleteShopping()" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-sm flex items-center gap-1.5">
+          <i data-lucide="archive" class="w-4 h-4"></i>
+          確認歸檔並完成
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- JavaScript 核心邏輯 -->
   <script>
     // ==========================================
-    // 1. 基礎資料庫與真實座標常數設定
+    // 1. 基礎常數與校區、交通工具、通路資料
     // ==========================================
-    const STORAGE_KEY = 'ncue_shopping_v3';
-    const HISTORY_KEY = 'ncue_shopping_history_v3';
+    const STORAGE_KEY = 'ncue_shopping_helper_state_v2';
+    const HISTORY_KEY = 'ncue_shopping_helper_history_v2';
+    const RECEIPT_PRICES_KEY = 'ncue_shopping_helper_receipt_prices_v2';
 
     const CAMPUSES = {
       baoshan: {
@@ -862,18 +898,19 @@
         emoji: '🏫',
         address: '500彰化縣彰化市進德路1號（彰師大進德校區）',
         lat: 24.0815,
-        lng: 120.5582,
+        lng: 120.5572,
         isMountain: false
       }
     };
 
     const TRANSPORTS = [
-      { id: 'scooter', icon: '🛵', name: '機車', desc: '機動性高 · 寶山學生首選', speedKmh: 28, bufferMin: 2 },
-      { id: 'bus', icon: '🚌', name: '公車/客運', desc: '彰化客運 2 路 · 需留意班距', speedKmh: 18, bufferMin: 12 },
-      { id: 'car', icon: '🚗', name: '汽車', desc: '適合大宗採買 · 載重最穩', speedKmh: 26, bufferMin: 4 },
-      { id: 'walk_bike', icon: '🏃', name: '步行/自行車', desc: '運動減碳 · 適合輕量採買', speedKmh: 9, bufferMin: 1 }
+      { id: 'scooter', name: '機車', icon: '🛵', desc: '機動性高，約 25 km/h', speedKmh: 25, bufferMin: 2, fuelPerKm: 1.2 },
+      { id: 'bus', name: '公車 / 客運', icon: '🚌', desc: '含候車緩衝，防退冰提醒', speedKmh: 18, bufferMin: 12, fuelPerKm: 0 },
+      { id: 'car', name: '汽車', icon: '🚗', desc: '大宗採買方便，含停車緩衝', speedKmh: 28, bufferMin: 6, fuelPerKm: 3.0 },
+      { id: 'walk', name: '步行 / 自行車', icon: '🏃', desc: '環保省錢，約 10 km/h', speedKmh: 10, bufferMin: 0, fuelPerKm: 0 }
     ];
 
+    // 擴充 10 家彰師大周邊通路，供系統依清單自動比價並推薦最符合預算的方案
     const STORES = [
       {
         id: 'pxmart_jinde',
@@ -881,8 +918,26 @@
         area: '彰化市進德路',
         lat: 24.0805,
         lng: 120.5568,
-        tags: ['生鮮齊全', '日用品豐富', '支援PX Pay'],
-        desc: '距離進德校區最近，生鮮蔬果、冷凍食品與宿舍日用品一應俱全。'
+        categories: ['fresh', 'daily', 'normal'],
+        priceMultipliers: { fresh: 1.0, daily: 1.0, normal: 1.0, beauty: 1.05, hardware: 1.08 }
+      },
+      {
+        id: 'poya_zhongshan',
+        name: '寶雅 POYA 彰化中山店',
+        area: '彰化市中山路二段',
+        lat: 24.0759,
+        lng: 120.5441,
+        categories: ['beauty', 'daily'],
+        priceMultipliers: { beauty: 0.89, daily: 0.96 }
+      },
+      {
+        id: 'watsons_changhua',
+        name: '屈臣氏 彰化民族店',
+        area: '彰化市民族路',
+        lat: 24.0772,
+        lng: 120.5405,
+        categories: ['beauty', 'daily'],
+        priceMultipliers: { beauty: 0.91, daily: 1.02 }
       },
       {
         id: 'showba_dapu',
@@ -890,8 +945,8 @@
         area: '彰化市大埔路',
         lat: 24.0664,
         lng: 120.5467,
-        tags: ['24小時營業', '五金生活百貨', '半夜急救站'],
-        desc: '寶山校區下山往大埔路即達，24小時營業，收納、清潔、文具五金超齊全。'
+        categories: ['hardware', 'daily'],
+        priceMultipliers: { hardware: 0.95, daily: 1.06 }
       },
       {
         id: 'simei_jinde',
@@ -899,8 +954,17 @@
         area: '彰化市進德路',
         lat: 24.0792,
         lng: 120.5559,
-        tags: ['平價生鮮', '零食飲料多', '在地超市'],
-        desc: '在地老牌平價生鮮超市，常有泡麵零食與生鮮肉品特惠活動。'
+        categories: ['fresh', 'normal'],
+        priceMultipliers: { fresh: 0.94, normal: 0.93, daily: 1.03 }
+      },
+      {
+        id: 'simplemart_jinde',
+        name: '美廉社 彰化進德店',
+        area: '彰化市進德路',
+        lat: 24.0821,
+        lng: 120.5549,
+        categories: ['normal', 'daily'],
+        priceMultipliers: { normal: 0.91, daily: 0.95, fresh: 0.98 }
       },
       {
         id: 'fongkang_dapu',
@@ -908,8 +972,35 @@
         area: '彰化市大埔路',
         lat: 24.0652,
         lng: 120.5463,
-        tags: ['生鮮熟食強', '大宗採買', '品質把關'],
-        desc: '大埔商圈大型生鮮超市，熟食便當、新鮮蔬果與大包裝家庭號商品選擇多。'
+        categories: ['fresh', 'normal'],
+        priceMultipliers: { fresh: 1.04, normal: 1.02, daily: 1.05 }
+      },
+      {
+        id: 'carrefour_changhua',
+        name: '家樂福 彰化店',
+        area: '彰化市金馬路二段',
+        lat: 24.0931,
+        lng: 120.5476,
+        categories: ['fresh', 'daily', 'beauty', 'hardware', 'normal'],
+        priceMultipliers: { fresh: 0.96, daily: 0.92, beauty: 0.94, hardware: 0.92, normal: 0.92 }
+      },
+      {
+        id: 'rtmart_changhua',
+        name: '大潤發 彰化店',
+        area: '彰化市埔西街',
+        lat: 24.0682,
+        lng: 120.5382,
+        categories: ['fresh', 'daily', 'beauty', 'hardware', 'normal'],
+        priceMultipliers: { fresh: 0.93, daily: 0.90, beauty: 0.96, hardware: 0.91, normal: 0.90 }
+      },
+      {
+        id: 'tlw_changhua',
+        name: '特力屋 彰化店',
+        area: '彰化市金馬路二段',
+        lat: 24.0915,
+        lng: 120.5458,
+        categories: ['hardware', 'daily'],
+        priceMultipliers: { hardware: 0.88, daily: 0.97 }
       }
     ];
 
@@ -945,54 +1036,53 @@
 
     const PRESETS = {
       dorm: [
-        { name: '泡麵', price: 85, qty: 1, attr: 'normal', isEstimated: false },
-        { name: '餅乾', price: 45, qty: 2, attr: 'normal', isEstimated: false },
-        { name: '保久乳', price: 115, qty: 1, attr: 'heavy', isEstimated: false },
-        { name: '麥片', price: 95, qty: 1, attr: 'normal', isEstimated: false }
+        { name: '泡麵', price: 85, qty: 1, attr: 'normal', cat: 'normal', priceSource: 'dict' },
+        { name: '餅乾', price: 45, qty: 2, attr: 'normal', cat: 'normal', priceSource: 'dict' },
+        { name: '保久乳', price: 115, qty: 1, attr: 'heavy', cat: 'normal', priceSource: 'dict' },
+        { name: '麥片', price: 95, qty: 1, attr: 'normal', cat: 'normal', priceSource: 'dict' }
       ],
       fresh: [
-        { name: '香蕉', price: 55, qty: 1, attr: 'normal', isEstimated: false },
-        { name: '蘋果', price: 99, qty: 1, attr: 'normal', isEstimated: false },
-        { name: '冷凍水餃', price: 129, qty: 1, attr: 'frozen', isEstimated: false },
-        { name: '家庭號冰淇淋', price: 149, qty: 1, attr: 'frozen', isEstimated: false }
+        { name: '香蕉', price: 55, qty: 1, attr: 'normal', cat: 'fresh', priceSource: 'dict' },
+        { name: '蘋果', price: 99, qty: 1, attr: 'normal', cat: 'fresh', priceSource: 'dict' },
+        { name: '冷凍水餃', price: 129, qty: 1, attr: 'frozen', cat: 'fresh', priceSource: 'dict' },
+        { name: '家庭號冰淇淋', price: 149, qty: 1, attr: 'frozen', cat: 'fresh', priceSource: 'dict' }
       ],
       daily: [
-        { name: '抽取式衛生紙', price: 159, qty: 1, attr: 'heavy', isEstimated: false },
-        { name: '洗衣精', price: 115, qty: 1, attr: 'heavy', isEstimated: false },
-        { name: '垃圾袋', price: 45, qty: 1, attr: 'normal', isEstimated: false },
-        { name: '洗碗精', price: 55, qty: 1, attr: 'heavy', isEstimated: false }
+        { name: '抽取式衛生紙', price: 159, qty: 1, attr: 'heavy', cat: 'daily', priceSource: 'dict' },
+        { name: '洗衣精', price: 115, qty: 1, attr: 'heavy', cat: 'daily', priceSource: 'dict' },
+        { name: '垃圾袋', price: 45, qty: 1, attr: 'normal', cat: 'daily', priceSource: 'dict' },
+        { name: '洗碗精', price: 55, qty: 1, attr: 'heavy', cat: 'daily', priceSource: 'dict' }
       ]
     };
 
-    // 生活用品專屬自動估價表（涵蓋台灣賣場常見宿舍高頻日用品與食品）
     const PRICE_DICTIONARY = [
-      { keywords: ['衛生紙', '抽取式', '面紙', '捲筒紙', '廚房紙巾'], price: 139, attr: 'heavy', synonyms: ['衛生紙', '抽取', '面紙', '舒潔', '五月花', '春風', '得意', '倍潔雅', '唯潔雅', '柔情', '紙巾'] },
-      { keywords: ['濕紙巾', '濕巾'], price: 49, attr: 'normal', synonyms: ['濕紙巾', '濕巾', '純水濕巾', '拭拭樂', '奈森克林'] },
-      { keywords: ['洗衣精', '洗衣球', '洗衣粉', '柔軟精', '漂白水'], price: 129, attr: 'heavy', synonyms: ['洗衣精', '洗衣球', '洗衣凝露', '洗衣膠囊', '洗衣粉', '柔軟精', '一匙靈', '白蘭', '橘子工坊', '毛寶', '熊寶貝', '汰漬', 'ariel'] },
-      { keywords: ['洗碗精', '洗潔精'], price: 59, attr: 'heavy', synonyms: ['洗碗精', '洗潔精', '沙拉脫', '白鴿', '泡舒', '妙管家', '橘子工坊'] },
-      { keywords: ['垃圾袋', '清潔袋'], price: 45, attr: 'normal', synonyms: ['垃圾袋', '清潔袋', '環保袋', '妙潔'] },
-      { keywords: ['菜瓜布', '海綿', '鋼刷'], price: 39, attr: 'normal', synonyms: ['菜瓜布', '海綿', '百利', '3m', '科技海綿'] },
-      { keywords: ['抹布', '擦拭布'], price: 35, attr: 'normal', synonyms: ['抹布', '擦拭布', '超細纖維布'] },
-      { keywords: ['保鮮膜', '夾鏈袋', '密實袋', '鋁箔紙'], price: 55, attr: 'normal', synonyms: ['保鮮膜', '夾鏈袋', '密實袋', '鋁箔', '妙潔', '楓康'] },
-      { keywords: ['洗髮精', '洗髮乳', '潤髮乳', '護髮'], price: 159, attr: 'heavy', synonyms: ['洗髮精', '洗髮乳', '洗髮露', '潤髮', '護髮', '海倫仙度絲', '潘婷', '多芬', '花王', '逸萱秀', '落建', '呂', 'clear', '飛柔'] },
-      { keywords: ['沐浴乳', '沐浴露', '肥皂', '香皂'], price: 149, attr: 'heavy', synonyms: ['沐浴乳', '沐浴露', '沐浴精', '香皂', '肥皂', '多芬', '澎澎', '蜜妮', 'biore', '依必朗', '麗仕', '嬌生'] },
-      { keywords: ['洗面乳', '潔面乳', '洗顏'], price: 119, attr: 'normal', synonyms: ['洗面乳', '潔面', '洗顏', '蜜妮', '專科', '曼秀雷敦', '露得清', '肌研'] },
-      { keywords: ['牙膏'], price: 79, attr: 'normal', synonyms: ['牙膏', '高露潔', '黑人', '好來', '舒酸定', '德恩奈', '百齡'] },
-      { keywords: ['牙刷', '電動牙刷頭'], price: 59, attr: 'normal', synonyms: ['牙刷', '刷頭', '高露潔', '歐樂b', 'oral', '黑人', '好來'] },
-      { keywords: ['衛生棉', '護墊', '棉條'], price: 89, attr: 'normal', synonyms: ['衛生棉', '護墊', '日用', '夜用', '蘇菲', '靠得住', '蕾妮亞', '好自在'] },
-      { keywords: ['衣架', '曬衣架', '晾衣夾'], price: 69, attr: 'normal', synonyms: ['衣架', '曬衣', '晾衣', '衣夾'] },
-      { keywords: ['電池', '3號電池', '4號電池', '鹼性電池'], price: 75, attr: 'normal', synonyms: ['電池', '鹼性', '碳鋅', '金頂', '國際牌', 'panasonic', '勁量'] },
-      { keywords: ['延長線', '插座', '轉接頭'], price: 299, attr: 'normal', synonyms: ['延長線', '插座', '電源線', '蓋世特', '群加', '太星電工', '中一電工'] },
-      { keywords: ['鮮奶', '鮮乳', '牛奶', '牛乳'], price: 92, attr: 'heavy', synonyms: ['鮮奶', '鮮乳', '牛奶', '牛乳', '林鳳營', '瑞穗', '光泉', '義美', '福樂', '初鹿', '萬丹'] },
-      { keywords: ['保久乳', '豆漿', '燕麥奶'], price: 115, attr: 'heavy', synonyms: ['保久乳', '豆漿', '豆奶', '燕麥奶', '光泉', '義美', '統一', '愛之味'] },
-      { keywords: ['泡麵', '拉麵', '乾麵', '拌麵', '碗麵'], price: 85, attr: 'normal', synonyms: ['泡麵', '拉麵', '乾麵', '拌麵', '碗麵', '統一', '味味a', '維力', '滿漢大餐', '來一客', '辛拉麵', '科學麵', '曾拌麵'] },
-      { keywords: ['餅乾', '洋芋片', '零食', '巧克力'], price: 45, attr: 'normal', synonyms: ['餅乾', '洋芋片', '樂事', '波的多', '品客', '可樂果', '乖乖', '義美', '孔雀', 'oreo'] },
-      { keywords: ['麥片', '燕麥片', '穀片'], price: 95, attr: 'normal', synonyms: ['麥片', '燕麥', '穀片', '桂格', '家樂氏'] },
-      { keywords: ['水餃', '冷凍水餃', '鍋貼', '湯圓'], price: 129, attr: 'frozen', synonyms: ['水餃', '餃', '鍋貼', '湯圓', '及第', '義美', '灣仔碼頭', '奇美', '桂冠'] },
-      { keywords: ['冰淇淋', '雪糕', '冰棒'], price: 149, attr: 'frozen', synonyms: ['冰淇淋', '雪糕', '冰棒', '杜老爺', '哈根達斯', '明治', '小美', '義美'] },
-      { keywords: ['雞胸肉', '冷凍雞', '冷凍食品', '微波食品'], price: 89, attr: 'frozen', synonyms: ['雞胸', '冷凍', '微波', '卜蜂', '大成'] },
-      { keywords: ['礦泉水', '瓶裝水', '茶', '飲料', '可樂', '汽水'], price: 35, attr: 'heavy', synonyms: ['水', '礦泉水', '純水', '茶裏王', '原萃', '御茶園', '可樂', '雪碧', '寶礦力', '舒跑', '麥香'] },
-      { keywords: ['香蕉', '蘋果', '芭樂', '水果', '青菜', '高麗菜', '雞蛋', '蛋'], price: 65, attr: 'normal', synonyms: ['香蕉', '蘋果', '芭樂', '水果', '蔬菜', '高麗菜', '雞蛋', '洗選蛋', '蛋'] }
+      { keywords: ['衛生紙', '抽取式', '面紙', '捲筒紙', '廚房紙巾'], price: 139, attr: 'heavy', cat: 'daily', synonyms: ['衛生紙', '抽取', '面紙', '舒潔', '五月花', '春風', '得意', '倍潔雅', '唯潔雅', '柔情', '紙巾'] },
+      { keywords: ['濕紙巾', '濕巾'], price: 49, attr: 'normal', cat: 'daily', synonyms: ['濕紙巾', '濕巾', '純水濕巾', '拭拭樂', '奈森克林'] },
+      { keywords: ['洗衣精', '洗衣球', '洗衣粉', '柔軟精', '漂白水'], price: 129, attr: 'heavy', cat: 'daily', synonyms: ['洗衣精', '洗衣球', '洗衣凝露', '洗衣膠囊', '洗衣粉', '柔軟精', '一匙靈', '白蘭', '橘子工坊', '毛寶', '熊寶貝', '汰漬', 'ariel'] },
+      { keywords: ['洗碗精', '洗潔精'], price: 59, attr: 'heavy', cat: 'daily', synonyms: ['洗碗精', '洗潔精', '沙拉脫', '白鴿', '泡舒', '妙管家', '橘子工坊'] },
+      { keywords: ['垃圾袋', '清潔袋'], price: 45, attr: 'normal', cat: 'daily', synonyms: ['垃圾袋', '清潔袋', '環保袋', '妙潔'] },
+      { keywords: ['菜瓜布', '海綿', '鋼刷'], price: 39, attr: 'normal', cat: 'daily', synonyms: ['菜瓜布', '海綿', '百利', '3m', '科技海綿'] },
+      { keywords: ['抹布', '擦拭布'], price: 35, attr: 'normal', cat: 'hardware', synonyms: ['抹布', '擦拭布', '超細纖維布'] },
+      { keywords: ['保鮮膜', '夾鏈袋', '密實袋', '鋁箔紙'], price: 55, attr: 'normal', cat: 'daily', synonyms: ['保鮮膜', '夾鏈袋', '密實袋', '鋁箔', '妙潔', '楓康'] },
+      { keywords: ['洗髮精', '洗髮乳', '潤髮乳', '護髮'], price: 159, attr: 'heavy', cat: 'beauty', synonyms: ['洗髮精', '洗髮乳', '洗髮露', '潤髮', '護髮', '海倫仙度絲', '潘婷', '多芬', '花王', '逸萱秀', '落建', '呂', 'clear', '飛柔'] },
+      { keywords: ['沐浴乳', '沐浴露', '肥皂', '香皂'], price: 149, attr: 'heavy', cat: 'beauty', synonyms: ['沐浴乳', '沐浴露', '沐浴精', '香皂', '肥皂', '多芬', '澎澎', '蜜妮', 'biore', '依必朗', '麗仕', '嬌生'] },
+      { keywords: ['洗面乳', '潔面乳', '洗顏', '化妝水', '乳液', '防曬', '面膜'], price: 119, attr: 'normal', cat: 'beauty', synonyms: ['洗面乳', '潔面', '洗顏', '蜜妮', '專科', '曼秀雷敦', '露得清', '肌研', '化妝水', '乳液', '防曬', '面膜'] },
+      { keywords: ['牙膏'], price: 79, attr: 'normal', cat: 'beauty', synonyms: ['牙膏', '高露潔', '黑人', '好來', '舒酸定', '德恩奈', '百齡'] },
+      { keywords: ['牙刷', '電動牙刷頭'], price: 59, attr: 'normal', cat: 'beauty', synonyms: ['牙刷', '刷頭', '高露潔', '歐樂b', 'oral', '黑人', '好來'] },
+      { keywords: ['衛生棉', '護墊', '棉條'], price: 89, attr: 'normal', cat: 'beauty', synonyms: ['衛生棉', '護墊', '日用', '夜用', '蘇菲', '靠得住', '蕾妮亞', '好自在'] },
+      { keywords: ['衣架', '曬衣架', '晾衣夾'], price: 69, attr: 'normal', cat: 'hardware', synonyms: ['衣架', '曬衣', '晾衣', '衣夾'] },
+      { keywords: ['電池', '3號電池', '4號電池', '鹼性電池'], price: 75, attr: 'normal', cat: 'hardware', synonyms: ['電池', '鹼性', '碳鋅', '金頂', '國際牌', 'panasonic', '勁量'] },
+      { keywords: ['延長線', '插座', '轉接頭', '燈泡'], price: 299, attr: 'normal', cat: 'hardware', synonyms: ['延長線', '插座', '電源線', '蓋世特', '群加', '太星電工', '中一電工', '燈泡'] },
+      { keywords: ['鮮奶', '鮮乳', '牛奶', '牛乳'], price: 92, attr: 'heavy', cat: 'fresh', synonyms: ['鮮奶', '鮮乳', '牛奶', '牛乳', '林鳳營', '瑞穗', '光泉', '義美', '福樂', '初鹿', '萬丹'] },
+      { keywords: ['保久乳', '豆漿', '燕麥奶'], price: 115, attr: 'heavy', cat: 'normal', synonyms: ['保久乳', '豆漿', '豆奶', '燕麥奶', '光泉', '義美', '統一', '愛之味'] },
+      { keywords: ['泡麵', '拉麵', '乾麵', '拌麵', '碗麵'], price: 85, attr: 'normal', cat: 'normal', synonyms: ['泡麵', '拉麵', '乾麵', '拌麵', '碗麵', '統一', '味味a', '維力', '滿漢大餐', '來一客', '辛拉麵', '科學麵', '曾拌麵'] },
+      { keywords: ['餅乾', '洋芋片', '零食', '巧克力'], price: 45, attr: 'normal', cat: 'normal', synonyms: ['餅乾', '洋芋片', '樂事', '波的多', '品客', '可樂果', '乖乖', '義美', '孔雀', 'oreo'] },
+      { keywords: ['麥片', '燕麥片', '穀片'], price: 95, attr: 'normal', cat: 'normal', synonyms: ['麥片', '燕麥', '穀片', '桂格', '家樂氏'] },
+      { keywords: ['水餃', '冷凍水餃', '鍋貼', '湯圓'], price: 129, attr: 'frozen', cat: 'fresh', synonyms: ['水餃', '餃', '鍋貼', '湯圓', '及第', '義美', '灣仔碼頭', '奇美', '桂冠'] },
+      { keywords: ['冰淇淋', '雪糕', '冰棒'], price: 149, attr: 'frozen', cat: 'fresh', synonyms: ['冰淇淋', '雪糕', '冰棒', '杜老爺', '哈根達斯', '明治', '小美', '義美'] },
+      { keywords: ['雞胸肉', '冷凍雞', '冷凍食品', '微波食品'], price: 89, attr: 'frozen', cat: 'fresh', synonyms: ['雞胸', '冷凍', '微波', '卜蜂', '大成'] },
+      { keywords: ['礦泉水', '瓶裝水', '茶', '飲料', '可樂', '汽水'], price: 35, attr: 'heavy', cat: 'normal', synonyms: ['水', '礦泉水', '純水', '茶裏王', '原萃', '御茶園', '可樂', '雪碧', '寶礦力', '舒跑', '麥香'] },
+      { keywords: ['香蕉', '蘋果', '芭樂', '水果', '青菜', '高麗菜', '雞蛋', '蛋'], price: 65, attr: 'normal', cat: 'fresh', synonyms: ['香蕉', '蘋果', '芭樂', '水果', '蔬菜', '高麗菜', '雞蛋', '洗選蛋', '蛋'] }
     ];
 
     const DEFAULT_FALLBACK_PRICE = 60;
@@ -1006,22 +1096,22 @@
       budget: 1000,
       transportId: 'scooter',
       storeId: 'pxmart_jinde',
-      items: [
-        { id: 'item_init_1', name: '泡麵', price: 85, qty: 1, attr: 'normal', checked: false, isEstimated: false },
-        { id: 'item_init_2', name: '保久乳', price: 115, qty: 1, attr: 'heavy', checked: false, isEstimated: false },
-        { id: 'item_init_3', name: '冷凍水餃', price: 129, qty: 1, attr: 'frozen', checked: false, isEstimated: false }
-      ]
+      isDualStore: false,
+      secondaryStoreId: null,
+      items: []
     };
 
     let historyRecords = [];
+    let expandedHistoryIds = new Set();
+    let receiptPriceMemory = {};
 
     let lastOcrCheckSession = {
       itemIds: [],
       itemNames: [],
+      previousPrices: {},
       rawText: ''
     };
 
-    // GPS 與地圖狀態
     let gpsState = {
       status: 'initializing',
       lat: null,
@@ -1035,6 +1125,7 @@
     let userMarker = null;
     let userAccuracyCircle = null;
     let storeMarker = null;
+    let campusMarker = null;
     let geofenceCircle = null;
 
     // ==========================================
@@ -1060,6 +1151,10 @@
         if (savedHist) {
           historyRecords = JSON.parse(savedHist) || [];
         }
+        const savedPrices = localStorage.getItem(RECEIPT_PRICES_KEY);
+        if (savedPrices) {
+          receiptPriceMemory = JSON.parse(savedPrices) || {};
+        }
       } catch (e) {
         console.warn('讀取本機儲存失敗:', e);
       }
@@ -1081,6 +1176,14 @@
       }
     }
 
+    function saveReceiptPricesToStorage() {
+      try {
+        localStorage.setItem(RECEIPT_PRICES_KEY, JSON.stringify(receiptPriceMemory));
+      } catch (e) {
+        console.warn('儲存收據價格記憶失敗:', e);
+      }
+    }
+
     function getActiveCampus() {
       return CAMPUSES[state.campusId] || CAMPUSES.baoshan;
     }
@@ -1091,6 +1194,15 @@
 
     function getActiveStore() {
       return STORES.find(s => s.id === state.storeId) || STORES[0];
+    }
+
+    // 計算某項商品在特定賣場的預估單價（若該店無售該品類則回傳 null）
+    function getStoreItemPrice(store, item) {
+      const cat = item.cat || 'normal';
+      const hasCat = store.categories.includes(cat);
+      const mult = store.priceMultipliers && store.priceMultipliers[cat];
+      if (!hasCat && !mult) return null;
+      return Math.max(1, Math.round(item.price * (mult || 1.0)));
     }
 
     // ==========================================
@@ -1127,7 +1239,6 @@
       state.currentStep = Math.min(4, Math.max(1, stepNum));
       saveToStorage();
 
-      // 切換內容面板
       for (let i = 1; i <= 4; i++) {
         const panel = document.getElementById(`step-content-${i}`);
         const tab = document.getElementById(`step-tab-${i}`);
@@ -1144,7 +1255,6 @@
         }
       }
 
-      // 進入各步驟時的動態渲染
       if (state.currentStep === 2) {
         renderStep2TransportAndStores();
       } else if (state.currentStep === 3) {
@@ -1167,12 +1277,13 @@
       if (state.currentStep < 4) {
         goToStep(state.currentStep + 1);
       } else {
-        goToStep(1);
+        completeShopping();
       }
     }
 
     function updateMobileBottomBar() {
       const prevBtn = document.getElementById('mobile-prev-btn');
+      const nextBtn = document.getElementById('mobile-next-btn');
       const nextText = document.getElementById('mobile-next-text');
       const titleEl = document.getElementById('mobile-bar-title');
       const subEl = document.getElementById('mobile-bar-subtitle');
@@ -1192,49 +1303,71 @@
       if (state.currentStep === 1) {
         subEl.textContent = `總計 $${total.toLocaleString()} / 預算 $${state.budget.toLocaleString()}`;
         prevBtn.classList.add('opacity-40', 'pointer-events-none');
+        nextBtn.className = 'px-4 py-2.5 bg-brand-600 active:bg-brand-700 text-white font-bold text-xs rounded-xl flex items-center gap-1 shadow-xs shrink-0';
         nextText.textContent = '下一步';
       } else if (state.currentStep === 2) {
         subEl.textContent = `${getActiveTransport().icon} ${getActiveStore().name.slice(0, 8)}...`;
         prevBtn.classList.remove('opacity-40', 'pointer-events-none');
+        nextBtn.className = 'px-4 py-2.5 bg-brand-600 active:bg-brand-700 text-white font-bold text-xs rounded-xl flex items-center gap-1 shadow-xs shrink-0';
         nextText.textContent = '下一步';
       } else if (state.currentStep === 3) {
         subEl.textContent = `共 ${state.items.length} 項商品 · 依序拿取`;
         prevBtn.classList.remove('opacity-40', 'pointer-events-none');
+        nextBtn.className = 'px-4 py-2.5 bg-accent-600 active:bg-accent-700 text-white font-bold text-xs rounded-xl flex items-center gap-1 shadow-xs shrink-0';
         nextText.textContent = '出門實戰';
       } else {
         subEl.textContent = `已買 ${checkedCount} / ${state.items.length} 項`;
         prevBtn.classList.remove('opacity-40', 'pointer-events-none');
-        nextText.textContent = '回清單';
+        nextBtn.className = 'px-4 py-2.5 bg-emerald-600 active:bg-emerald-700 text-white font-bold text-xs rounded-xl flex items-center gap-1 shadow-xs shrink-0';
+        nextText.textContent = '完成採買';
       }
     }
 
     // ==========================================
-    // 6. 第一步功能：雙校區設定、預算、估價字典與備忘錄匯入
+    // 6. 第一步功能
     // ==========================================
     function lookupItemEstimate(itemName) {
       const clean = itemName.trim().toLowerCase();
+      let dictMatch = null;
+
       for (const entry of PRICE_DICTIONARY) {
         if (entry.keywords.some(kw => clean.includes(kw.toLowerCase()))) {
-          return {
-            matched: true,
-            price: entry.price,
-            attr: entry.attr,
-            isEstimated: false
-          };
+          dictMatch = entry;
+          break;
         }
       }
-      let fallbackAttr = 'normal';
-      if (/冷凍|冰|雪糕|水餃|湯圓/.test(clean)) {
-        fallbackAttr = 'frozen';
-      } else if (/瓶|罐|桶|箱|公升|ml|kg|公斤|米|油|飲|乳|奶|精/.test(clean)) {
-        fallbackAttr = 'heavy';
+
+      const rememberedPrice = receiptPriceMemory[clean];
+      if (rememberedPrice && rememberedPrice > 0) {
+        return {
+          price: rememberedPrice,
+          attr: dictMatch ? dictMatch.attr : guessAttr(clean),
+          cat: dictMatch ? dictMatch.cat : 'normal',
+          priceSource: 'receipt'
+        };
       }
+
+      if (dictMatch) {
+        return {
+          price: dictMatch.price,
+          attr: dictMatch.attr,
+          cat: dictMatch.cat,
+          priceSource: 'dict'
+        };
+      }
+
       return {
-        matched: false,
         price: DEFAULT_FALLBACK_PRICE,
-        attr: fallbackAttr,
-        isEstimated: true
+        attr: guessAttr(clean),
+        cat: 'normal',
+        priceSource: 'estimated'
       };
+    }
+
+    function guessAttr(clean) {
+      if (/冷凍|冰|雪糕|水餃|湯圓/.test(clean)) return 'frozen';
+      if (/瓶|罐|桶|箱|公升|ml|kg|公斤|米|油|飲|乳|奶|精/.test(clean)) return 'heavy';
+      return 'normal';
     }
 
     function parseMemoToken(rawToken) {
@@ -1269,7 +1402,8 @@
         qty,
         price: estimate.price,
         attr: estimate.attr,
-        isEstimated: estimate.isEstimated
+        cat: estimate.cat,
+        priceSource: estimate.priceSource
       };
     }
 
@@ -1310,6 +1444,7 @@
 
       let addedCount = 0;
       let mergedCount = 0;
+      let receiptUsedCount = 0;
       let estimatedCount = 0;
 
       finalTokens.forEach(token => {
@@ -1327,11 +1462,13 @@
             price: parsed.price,
             qty: parsed.qty,
             attr: parsed.attr,
+            cat: parsed.cat,
             checked: false,
-            isEstimated: parsed.isEstimated
+            priceSource: parsed.priceSource
           });
           addedCount++;
-          if (parsed.isEstimated) estimatedCount++;
+          if (parsed.priceSource === 'receipt') receiptUsedCount++;
+          if (parsed.priceSource === 'estimated') estimatedCount++;
         }
       });
 
@@ -1347,8 +1484,10 @@
       updateHeaderBadges();
       updateMobileBottomBar();
 
-      const estHint = estimatedCount > 0 ? `（其中 ${estimatedCount} 項無內建定價，已標記「估」）` : '';
-      showToast(`✨ 成功匯入 ${addedCount} 項${mergedCount > 0 ? `、合併 ${mergedCount} 項` : ''}${estHint}`, 'success');
+      const hints = [];
+      if (receiptUsedCount > 0) hints.push(`${receiptUsedCount} 項套用上次收據價`);
+      if (estimatedCount > 0) hints.push(`${estimatedCount} 項標記「估」`);
+      showToast(`✨ 成功匯入 ${addedCount} 項${mergedCount > 0 ? `、合併 ${mergedCount} 項` : ''}${hints.length ? `（${hints.join('，')}）` : ''}`, 'success');
     }
 
     function handleAddItem(event) {
@@ -1368,7 +1507,7 @@
       const estimate = lookupItemEstimate(name);
       const hasManualPrice = rawPrice !== '' && parseInt(rawPrice, 10) > 0;
       const finalPrice = hasManualPrice ? parseInt(rawPrice, 10) : estimate.price;
-      const isEstimated = hasManualPrice ? false : estimate.isEstimated;
+      const priceSource = hasManualPrice ? 'manual' : estimate.priceSource;
       const finalAttr = selectedAttr === 'auto' ? estimate.attr : selectedAttr;
 
       state.items.unshift({
@@ -1377,8 +1516,9 @@
         price: finalPrice,
         qty,
         attr: finalAttr,
+        cat: estimate.cat,
         checked: false,
-        isEstimated
+        priceSource
       });
 
       nameInput.value = '';
@@ -1391,7 +1531,7 @@
       renderBudgetSection();
       updateHeaderBadges();
       updateMobileBottomBar();
-      showToast(`已新增「${name}」${isEstimated ? '（已套用預設估價）' : ''}`, 'success');
+      showToast(`已新增「${name}」`, 'success');
     }
 
     function selectCampus(campusId) {
@@ -1401,7 +1541,8 @@
       renderStep1CampusUI();
       updateHeaderBadges();
       if (state.currentStep === 2) renderStep2TransportAndStores();
-      showToast(`已切換起點為：${CAMPUSES[campusId].name}`, 'info');
+      if (state.currentStep === 4) renderStep4PracticalMode();
+      showToast(`已切換校區為：${CAMPUSES[campusId].name}`, 'info');
     }
 
     function renderStep1CampusUI() {
@@ -1485,14 +1626,16 @@
           existing.qty += p.qty;
           mergedCount++;
         } else {
+          const remembered = receiptPriceMemory[p.name.toLowerCase()];
           state.items.push({
             id: 'item_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
             name: p.name,
-            price: p.price,
+            price: remembered || p.price,
             qty: p.qty,
             attr: p.attr,
+            cat: p.cat,
             checked: false,
-            isEstimated: false
+            priceSource: remembered ? 'receipt' : 'dict'
           });
           addedCount++;
         }
@@ -1563,7 +1706,7 @@
 
       const newPrice = Math.max(1, parseInt(document.getElementById('edit-item-price').value, 10) || 1);
       if (newPrice !== item.price) {
-        item.isEstimated = false;
+        item.priceSource = 'manual';
       }
 
       item.name = document.getElementById('edit-item-name').value.trim();
@@ -1580,6 +1723,16 @@
       showToast(`已更新「${item.name}」`, 'success');
     }
 
+    function renderPriceSourceBadge(source) {
+      if (source === 'receipt') {
+        return `<span class="inline-flex items-center px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 border border-emerald-300 text-[10px] font-extrabold ml-1" title="上次掃描收據記憶的實際價格">記</span>`;
+      }
+      if (source === 'estimated') {
+        return `<span class="inline-flex items-center px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 border border-amber-300 text-[10px] font-extrabold ml-1" title="無內建精確價格，預設估價，點擊右側鉛筆可修改">估</span>`;
+      }
+      return '';
+    }
+
     function renderShoppingList() {
       const container = document.getElementById('shopping-list-container');
       document.getElementById('item-count-badge').textContent = `${state.items.length} 項商品`;
@@ -1589,7 +1742,7 @@
           <div class="text-center py-10 px-4 bg-slate-50 rounded-2xl border border-dashed border-slate-300">
             <div class="text-3xl mb-2">🛒</div>
             <p class="text-sm font-bold text-slate-600">目前採買清單是空的</p>
-            <p class="text-xs text-slate-400 mt-1">可直接貼上備忘錄一鍵匯入，或使用下方手動單筆新增！</p>
+            <p class="text-xs text-slate-400 mt-1">請直接貼上備忘錄一鍵匯入、使用下方手動單筆新增，或從「歷史紀錄」挑選項目加入！</p>
           </div>
         `;
         return;
@@ -1598,9 +1751,7 @@
       container.innerHTML = state.items.map(item => {
         const attrInfo = ATTRIBUTES[item.attr] || ATTRIBUTES.normal;
         const subtotal = item.price * item.qty;
-        const estBadge = item.isEstimated
-          ? `<span class="inline-flex items-center px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 border border-amber-300 text-[10px] font-extrabold ml-1" title="無內建市場精確價格，系統預設估價，點擊右側鉛筆可修改">估</span>`
-          : '';
+        const badge = renderPriceSourceBadge(item.priceSource);
         return `
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 bg-white hover:bg-slate-50/80 border border-slate-200 rounded-xl transition-all shadow-2xs">
             <div class="flex items-start sm:items-center gap-3">
@@ -1610,7 +1761,7 @@
               <div>
                 <div class="font-bold text-sm text-slate-800 flex items-center flex-wrap">
                   <span>${escapeHtml(item.name)}</span>
-                  ${estBadge}
+                  ${badge}
                 </div>
                 <div class="text-xs text-slate-500 mt-0.5">單價 $${item.price} × ${item.qty} = <strong class="text-slate-700">$${subtotal}</strong></div>
               </div>
@@ -1618,9 +1769,9 @@
 
             <div class="flex items-center justify-between sm:justify-end gap-2 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100">
               <div class="inline-flex items-center bg-slate-100 rounded-xl p-0.5 border border-slate-200">
-                <button type="button" onclick="changeItemQty('${item.id}', -1)" class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-white text-slate-700 font-bold transition-colors" title="減少數量">-</button>
+                <button type="button" onclick="changeItemQty('${item.id}', -1)" class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-white text-slate-700 font-bold transition-colors">-</button>
                 <span class="w-8 text-center text-xs font-extrabold text-slate-800">${item.qty}</span>
-                <button type="button" onclick="changeItemQty('${item.id}', 1)" class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-white text-slate-700 font-bold transition-colors" title="增加數量">+</button>
+                <button type="button" onclick="changeItemQty('${item.id}', 1)" class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-white text-slate-700 font-bold transition-colors">+</button>
               </div>
 
               <div class="flex items-center gap-1.5">
@@ -1639,7 +1790,6 @@
       lucide.createIcons();
     }
 
-    // 歷史紀錄管理
     function saveCurrentToHistory() {
       if (state.items.length === 0) {
         showToast('清單是空的，無法保存為歷史紀錄', 'warning');
@@ -1668,51 +1818,125 @@
       renderHistoryList();
     }
 
+    function toggleHistoryDetail(histId) {
+      if (expandedHistoryIds.has(histId)) {
+        expandedHistoryIds.delete(histId);
+      } else {
+        expandedHistoryIds.add(histId);
+      }
+      renderHistoryList();
+    }
+
     function renderHistoryList() {
       document.getElementById('history-count').textContent = historyRecords.length;
       const container = document.getElementById('history-list-container');
       if (!container) return;
 
       if (historyRecords.length === 0) {
-        container.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">尚無歷史紀錄，點擊上方「💾 保存為歷史紀錄」即可建立備份。</p>`;
+        container.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">尚無歷史紀錄，點擊「💾 保存為歷史紀錄」或第四步「✅ 完成採買」後將自動備份於此。</p>`;
         return;
       }
 
-      container.innerHTML = historyRecords.map(rec => `
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 bg-white rounded-xl border border-slate-200 text-xs">
-          <div>
-            <div class="font-bold text-slate-800">📅 ${rec.timestamp} · ${rec.campusName || '彰師大寶山校區'}</div>
-            <div class="text-slate-500 mt-0.5">共 ${rec.items.length} 項商品 · 總計 $${rec.totalAmount.toLocaleString()}</div>
+      container.innerHTML = historyRecords.map(rec => {
+        const isExpanded = expandedHistoryIds.has(rec.id);
+        return `
+          <div class="bg-white rounded-xl border border-slate-200 overflow-hidden text-xs">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 hover:bg-slate-50/70 transition-colors">
+              <button type="button" onclick="toggleHistoryDetail('${rec.id}')" class="text-left flex-1 flex items-center justify-between sm:justify-start gap-2">
+                <div>
+                  <div class="font-bold text-slate-800">📅 ${rec.timestamp} · ${rec.campusName || '彰師大'}</div>
+                  <div class="text-slate-500 mt-0.5">共 ${rec.items.length} 項商品 · 總計 $${rec.totalAmount.toLocaleString()} <span class="text-brand-600 font-bold ml-1">${isExpanded ? '▲ 收合明細' : '▼ 點開挑選品項'}</span></div>
+                </div>
+              </button>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="appendAllFromHistory('${rec.id}')" class="px-3 py-2 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-lg">全部加入</button>
+                <button type="button" onclick="deleteHistoryRecord('${rec.id}')" class="px-2.5 py-2 bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold rounded-lg">刪除</button>
+              </div>
+            </div>
+
+            ${isExpanded ? `
+              <div class="border-t border-slate-100 bg-slate-50/70 p-3 space-y-2">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                  ${rec.items.map((item, idx) => `
+                    <label class="flex items-center justify-between p-2 bg-white rounded-lg border border-slate-200 cursor-pointer hover:border-brand-300">
+                      <span class="flex items-center gap-2 min-w-0">
+                        <input type="checkbox" class="hist-item-cb-${rec.id} w-4 h-4 accent-teal-600 rounded" value="${idx}" checked />
+                        <span class="font-bold text-slate-700 truncate">${escapeHtml(item.name)}</span>
+                      </span>
+                      <span class="text-[11px] text-slate-500 shrink-0 ml-1">$${item.price} ×${item.qty}</span>
+                    </label>
+                  `).join('')}
+                </div>
+                <div class="flex justify-end pt-1">
+                  <button type="button" onclick="appendSelectedFromHistory('${rec.id}')" class="px-3.5 py-2 bg-slate-800 hover:bg-slate-900 text-white font-bold rounded-lg text-xs">
+                    ➕ 加入已選項目至目前清單
+                  </button>
+                </div>
+              </div>
+            ` : ''}
           </div>
-          <div class="flex items-center gap-2">
-            <button type="button" onclick="loadHistoryRecord('${rec.id}')" class="px-3 py-2 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-lg">載入清單</button>
-            <button type="button" onclick="deleteHistoryRecord('${rec.id}')" class="px-2.5 py-2 bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold rounded-lg">刪除</button>
-          </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
-    function loadHistoryRecord(histId) {
-      const rec = historyRecords.find(r => r.id === histId);
-      if (!rec) return;
-      state.items = JSON.parse(JSON.stringify(rec.items)).map(i => ({ ...i, checked: false }));
+    function appendItemsToCurrentList(itemsToAdd) {
+      let added = 0;
+      let merged = 0;
+      itemsToAdd.forEach(p => {
+        const existing = state.items.find(i => i.name.toLowerCase() === p.name.toLowerCase());
+        if (existing) {
+          existing.qty += p.qty;
+          merged++;
+        } else {
+          const remembered = receiptPriceMemory[p.name.toLowerCase()];
+          state.items.unshift({
+            ...JSON.parse(JSON.stringify(p)),
+            id: 'item_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+            price: remembered || p.price,
+            priceSource: remembered ? 'receipt' : (p.priceSource || 'dict'),
+            checked: false
+          });
+          added++;
+        }
+      });
+
       saveToStorage();
       renderShoppingList();
       renderBudgetSection();
       updateHeaderBadges();
       updateMobileBottomBar();
-      showToast(`已載入 ${rec.timestamp} 的採買清單`, 'success');
+      showToast(`已追加至目前清單（新增 ${added} 項${merged > 0 ? `，合併 ${merged} 項` : ''}）`, 'success');
+    }
+
+    function appendAllFromHistory(histId) {
+      const rec = historyRecords.find(r => r.id === histId);
+      if (!rec) return;
+      appendItemsToCurrentList(rec.items);
+    }
+
+    function appendSelectedFromHistory(histId) {
+      const rec = historyRecords.find(r => r.id === histId);
+      if (!rec) return;
+      const checkboxes = document.querySelectorAll(`.hist-item-cb-${histId}:checked`);
+      const indices = Array.from(checkboxes).map(cb => parseInt(cb.value, 10));
+      if (indices.length === 0) {
+        showToast('請至少勾選一項商品！', 'warning');
+        return;
+      }
+      const selectedItems = indices.map(idx => rec.items[idx]).filter(Boolean);
+      appendItemsToCurrentList(selectedItems);
     }
 
     function deleteHistoryRecord(histId) {
       historyRecords = historyRecords.filter(r => r.id !== histId);
+      expandedHistoryIds.delete(histId);
       saveHistoryToStorage();
       renderHistoryList();
       showToast('已刪除該筆歷史紀錄', 'info');
     }
 
     // ==========================================
-    // 7. 第二步功能：交通工具與周邊賣場媒合
+    // 7. 第二步功能：交通工具、賣場本單估價比較與雙店聯買
     // ==========================================
     function calculateDistanceMeters(lat1, lng1, lat2, lng2) {
       const R = 6371000;
@@ -1734,11 +1958,187 @@
 
     function selectStore(storeId) {
       state.storeId = storeId;
-      gpsState.hasAlertedGeofence = false;
+      state.isDualStore = false;
+      state.secondaryStoreId = null;
       saveToStorage();
       renderStep2TransportAndStores();
       updateMobileBottomBar();
-      showToast(`已選定目標賣場：${getActiveStore().name}`, 'success');
+      showToast(`已選定單一賣場：${getActiveStore().name}`, 'success');
+    }
+
+    function activateDualStore(storeAId, storeBId) {
+      state.storeId = storeAId;
+      state.secondaryStoreId = storeBId;
+      state.isDualStore = true;
+      saveToStorage();
+      renderStep2TransportAndStores();
+      updateMobileBottomBar();
+      const sA = STORES.find(s => s.id === storeAId);
+      const sB = STORES.find(s => s.id === storeBId);
+      showToast(`✅ 已切換為雙店聯買：${sA.name.slice(0,4)} ＋ ${sB.name.slice(0,4)}`, 'success');
+    }
+
+    function getStoreById(id) {
+      return STORES.find(s => s.id === id) || STORES[0];
+    }
+
+    function assignItemsToDualStores(storeA, storeB) {
+      const groupA = [];
+      const groupB = [];
+      state.items.forEach(item => {
+        const cat = item.cat || 'normal';
+        const matchB = storeB.categories.includes(cat) && !storeA.categories.includes(cat);
+        if (matchB) {
+          groupB.push(item);
+        } else {
+          groupA.push(item);
+        }
+      });
+      return { groupA, groupB };
+    }
+
+    function renderSplitShoppingAnalysis() {
+      const card = document.getElementById('split-shopping-analysis-card');
+      const activeTransport = getActiveTransport();
+      const campus = getActiveCampus();
+      const budget = state.budget;
+
+      if (state.items.length === 0) {
+        card.innerHTML = `
+          <div class="flex items-center gap-2 text-sm font-bold text-indigo-900">
+            <span>🎯 預算優先 · 全自動比價排程</span>
+          </div>
+          <p class="text-xs text-slate-600">請先在第一步新增採買商品，系統會自動比對 10 家彰師大周邊賣場的價格，幫您找出最符合預算的購買組合！</p>
+        `;
+        return;
+      }
+
+      const roadFactor = campus.isMountain ? 1.38 : 1.25;
+
+      // 1. 找出所有「能買齊 100% 清單」且總價最低的單一賣場
+      const allStoreStats = STORES.map(store => {
+        let total = 0;
+        let availableCount = 0;
+        state.items.forEach(item => {
+          const p = getStoreItemPrice(store, item);
+          if (p !== null) {
+            total += p * item.qty;
+            availableCount++;
+          }
+        });
+        const distKm = (calculateDistanceMeters(campus.lat, campus.lng, store.lat, store.lng) / 1000) * roadFactor;
+        const estMin = Math.max(3, Math.round((distKm / activeTransport.speedKmh) * 60 + activeTransport.bufferMin));
+        return { store, total, availableCount, isComplete: availableCount === state.items.length, distKm, estMin };
+      });
+
+      const bestSingle = allStoreStats
+        .filter(s => s.isComplete)
+        .sort((a, b) => a.total - b.total)[0] || allStoreStats.sort((a, b) => b.availableCount - a.availableCount || a.total - b.total)[0];
+
+      // 2. 逐項比價：為每一項商品找出全 10 家賣場中的「最低價店家」
+      const itemLowestMap = state.items.map(item => {
+        let bestStore = null;
+        let bestUnitPrice = Infinity;
+        STORES.forEach(store => {
+          const p = getStoreItemPrice(store, item);
+          if (p !== null && p < bestUnitPrice) {
+            bestUnitPrice = p;
+            bestStore = store;
+          }
+        });
+        return { item, store: bestStore, unitPrice: bestUnitPrice, subtotal: bestUnitPrice * item.qty };
+      });
+
+      const lowestSplitTotal = itemLowestMap.reduce((sum, x) => sum + x.subtotal, 0);
+      const storeGroups = {};
+      itemLowestMap.forEach(x => {
+        if (!x.store) return;
+        if (!storeGroups[x.store.id]) storeGroups[x.store.id] = { store: x.store, items: [], subtotal: 0 };
+        storeGroups[x.store.id].items.push(x.item);
+        storeGroups[x.store.id].subtotal += x.subtotal;
+      });
+      const rankedSplitStores = Object.values(storeGroups).sort((a, b) => b.items.length - a.items.length);
+
+      const singleWithinBudget = bestSingle.total <= budget;
+      const splitWithinBudget = lowestSplitTotal <= budget;
+      const savings = bestSingle.total - lowestSplitTotal;
+
+      const pairA = rankedSplitStores[0]?.store || bestSingle.store;
+      const pairB = rankedSplitStores[1]?.store || null;
+      const isDualActive = pairB && state.isDualStore && state.storeId === pairA.id && state.secondaryStoreId === pairB.id;
+
+      let detourText = '';
+      if (pairB) {
+        const detourKm = (calculateDistanceMeters(pairA.lat, pairA.lng, pairB.lat, pairB.lng) / 1000) * roadFactor;
+        const detourMin = Math.max(4, Math.round((detourKm / activeTransport.speedKmh) * 60 + 5));
+        const fuelCost = Math.round(detourKm * activeTransport.fuelPerKm);
+        detourText = `繞路 +${detourKm.toFixed(1)} km / +${detourMin} 分鐘${fuelCost > 0 ? ` / 油錢約 $${fuelCost}` : ''}`;
+      }
+
+      card.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2 text-sm font-extrabold text-indigo-950">
+            <span>🎯 預算優先 · 全自動比價最佳安排</span>
+          </div>
+          <span class="text-[11px] font-bold px-2.5 py-1 rounded-full ${singleWithinBudget || splitWithinBudget ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-700'}">
+            預算上限 $${budget.toLocaleString()}
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
+          <!-- 方案 A：最便宜的單店買齊 -->
+          <div class="bg-white p-3.5 rounded-xl border-2 ${!state.isDualStore && state.storeId === bestSingle.store.id ? 'border-emerald-500 bg-emerald-50/30' : 'border-emerald-200'} shadow-2xs flex flex-col justify-between gap-2.5">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold text-xs text-emerald-900">🏆 單店最省：${bestSingle.store.name}</span>
+                <span class="text-[10px] font-extrabold px-2 py-0.5 rounded ${singleWithinBudget ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">
+                  ${singleWithinBudget ? '符合預算' : '超預算'}
+                </span>
+              </div>
+              <div class="flex items-baseline justify-between">
+                <span class="text-lg font-extrabold text-slate-900">$${bestSingle.total.toLocaleString()}</span>
+                <span class="text-[11px] text-slate-500">約 ${bestSingle.estMin} 分鐘 · ${bestSingle.distKm.toFixed(1)} km</span>
+              </div>
+              <p class="text-[11px] text-slate-600">
+                ${singleWithinBudget ? `比預算省下 <strong>$${(budget - bestSingle.total).toLocaleString()}</strong>，一次買齊免跑第二家。` : `超出預算 <strong>$${(bestSingle.total - budget).toLocaleString()}</strong>，可參考右側最低價拆分。`}
+              </p>
+            </div>
+            <button type="button" onclick="selectStore('${bestSingle.store.id}')" class="w-full py-2 rounded-lg text-xs font-bold transition-colors ${!state.isDualStore && state.storeId === bestSingle.store.id ? 'bg-emerald-600 text-white' : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200'}">
+              ${!state.isDualStore && state.storeId === bestSingle.store.id ? '✅ 已採用此最省單店' : `採用「${bestSingle.store.name.slice(0,5)}」一站買齊`}
+            </button>
+          </div>
+
+          <!-- 方案 B：各商品挑全城最低價拆分 -->
+          <div class="bg-white p-3.5 rounded-xl border-2 ${isDualActive ? 'border-indigo-500 bg-indigo-50/30' : 'border-indigo-200'} shadow-2xs flex flex-col justify-between gap-2.5">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold text-xs text-indigo-900">💡 最低價拆分組合</span>
+                <span class="text-[10px] font-extrabold px-2 py-0.5 rounded ${splitWithinBudget ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800'}">
+                  ${savings > 0 ? `比單店再省 $${savings}` : '已達最低價'}
+                </span>
+              </div>
+              <div class="flex items-baseline justify-between">
+                <span class="text-lg font-extrabold text-indigo-700">$${lowestSplitTotal.toLocaleString()}</span>
+                <span class="text-[11px] text-slate-500">${detourText || '無需跨店'}</span>
+              </div>
+              <div class="text-[11px] text-slate-600 space-y-1 bg-slate-50 p-2 rounded-lg border border-slate-100 max-h-20 overflow-y-auto">
+                ${rankedSplitStores.map(g => `
+                  <div><strong>${g.store.name.slice(0,4)}：</strong>${g.items.map(i => escapeHtml(i.name)).join('、')} ($${g.subtotal})</div>
+                `).join('')}
+              </div>
+            </div>
+            ${pairB ? `
+              <button type="button" onclick="activateDualStore('${pairA.id}', '${pairB.id}')" class="w-full py-2 rounded-lg text-xs font-bold transition-colors ${isDualActive ? 'bg-indigo-600 text-white' : 'bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200'}">
+                ${isDualActive ? '✅ 已啟用此雙店分站路線' : `採用雙店：${pairA.name.slice(0,4)} ＋ ${pairB.name.slice(0,4)}`}
+              </button>
+            ` : `
+              <button type="button" onclick="selectStore('${pairA.id}')" class="w-full py-2 rounded-lg text-xs font-bold bg-slate-100 text-slate-600">
+                全品項最低價集中在同一家
+              </button>
+            `}
+          </div>
+        </div>
+      `;
     }
 
     function renderStep2TransportAndStores() {
@@ -1748,7 +2148,8 @@
       document.getElementById('step2-origin-label').textContent = `${campus.emoji} ${campus.name}`;
       document.getElementById('step2-transport-label').textContent = `${activeTransport.icon} ${activeTransport.name}`;
 
-      // 渲染交通工具卡片
+      renderSplitShoppingAnalysis();
+
       const tGrid = document.getElementById('transport-cards-grid');
       tGrid.innerHTML = TRANSPORTS.map(t => {
         const isSelected = t.id === state.transportId;
@@ -1767,40 +2168,87 @@
         `;
       }).join('');
 
-      // 渲染周邊賣場卡片（計算距離與山路係數預估時間）
+      // 依「是否買齊 → 總價由低到高」自動排序 10 家賣場
+      const storeBreakdowns = STORES.map(store => {
+        let total = 0;
+        let availableCount = 0;
+        const details = state.items.map(item => {
+          const unitPrice = getStoreItemPrice(store, item);
+          if (unitPrice === null) {
+            return { name: item.name, qty: item.qty, available: false, subtotal: 0 };
+          }
+          const sub = unitPrice * item.qty;
+          total += sub;
+          availableCount++;
+          return { name: item.name, qty: item.qty, available: true, unitPrice, subtotal: sub };
+        });
+        return { store, total, availableCount, details, isComplete: availableCount === state.items.length && state.items.length > 0 };
+      }).sort((a, b) => {
+        if (a.isComplete !== b.isComplete) return Number(b.isComplete) - Number(a.isComplete);
+        return a.total - b.total;
+      });
+
+      const completeTotals = storeBreakdowns.filter(b => b.isComplete).map(b => b.total);
+      const lowestCompleteTotal = completeTotals.length > 0 ? Math.min(...completeTotals) : null;
+
       const sGrid = document.getElementById('store-cards-grid');
-      sGrid.innerHTML = STORES.map(store => {
+      sGrid.innerHTML = storeBreakdowns.map(({ store, total, availableCount, details, isComplete }) => {
         const isSelected = store.id === state.storeId;
         const straightMeters = calculateDistanceMeters(campus.lat, campus.lng, store.lat, store.lng);
-        // 實際道路繞行係數 (寶山山路繞行較多約 1.38 倍，進德平地約 1.25 倍)
         const roadKm = (straightMeters / 1000) * (campus.isMountain ? 1.38 : 1.25);
         const estMinutes = Math.max(3, Math.round((roadKm / activeTransport.speedKmh) * 60 + activeTransport.bufferMin));
+        const isCheapest = isComplete && lowestCompleteTotal !== null && total === lowestCompleteTotal;
+
+        const itemsHtml = state.items.length === 0
+          ? `<p class="text-[11px] text-slate-400 italic py-2">尚無商品，請先回第一步新增清單即可比價</p>`
+          : `<div class="space-y-1 max-h-32 overflow-y-auto pr-1">
+              ${details.map(d => d.available
+                ? `<div class="flex items-center justify-between text-[11px] py-0.5 border-b border-dashed border-slate-100 last:border-0">
+                    <span class="text-slate-700 font-medium truncate pr-2">${escapeHtml(d.name)}${d.qty > 1 ? ` ×${d.qty}` : ''}</span>
+                    <span class="font-bold text-slate-800 shrink-0">$${d.subtotal}</span>
+                  </div>`
+                : `<div class="flex items-center justify-between text-[11px] py-0.5 border-b border-dashed border-slate-100 last:border-0 opacity-60">
+                    <span class="text-slate-500 truncate pr-2">${escapeHtml(d.name)}${d.qty > 1 ? ` ×${d.qty}` : ''}</span>
+                    <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-rose-50 text-rose-600 shrink-0">無售</span>
+                  </div>`
+              ).join('')}
+            </div>`;
 
         return `
           <button type="button" onclick="selectStore('${store.id}')"
-            class="p-4 rounded-2xl border-2 text-left transition-all flex flex-col justify-between gap-3 ${isSelected ? 'border-accent-500 bg-accent-50/40 shadow-sm' : 'border-slate-200 bg-white hover:border-slate-300'}">
-            <div>
+            class="p-4 rounded-2xl border-2 text-left transition-all flex flex-col justify-between gap-2.5 ${isSelected ? 'border-accent-500 bg-accent-50/35 shadow-sm' : 'border-slate-200 bg-white hover:border-slate-300'}">
+            <div class="w-full space-y-2.5">
               <div class="flex items-start justify-between gap-2">
-                <div>
-                  <span class="text-[11px] font-bold text-slate-400">${store.area}</span>
-                  <h3 class="font-bold text-base text-slate-800 mt-0.5">${store.name}</h3>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-[11px] font-bold text-slate-400">${store.area}</span>
+                    ${isCheapest ? `<span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700">最省</span>` : ''}
+                  </div>
+                  <h3 class="font-bold text-base text-slate-800 mt-0.5 truncate">${store.name}</h3>
                 </div>
                 <div class="text-right shrink-0">
-                  <span class="inline-block px-2.5 py-1 rounded-lg text-xs font-extrabold ${isSelected ? 'bg-accent-600 text-white' : 'bg-slate-100 text-slate-700'}">
+                  <span class="inline-block px-2 py-0.5 rounded-lg text-xs font-extrabold ${isSelected ? 'bg-accent-600 text-white' : 'bg-slate-100 text-slate-700'}">
                     約 ${estMinutes} 分鐘
                   </span>
-                  <div class="text-[11px] text-slate-400 mt-0.5">路程約 ${roadKm.toFixed(1)} km</div>
+                  <div class="text-[10px] text-slate-400 mt-0.5">${roadKm.toFixed(1)} km</div>
                 </div>
               </div>
-              <p class="text-xs text-slate-600 mt-2 leading-relaxed">${store.desc}</p>
+
+              <!-- 本單各品項估價明細 -->
+              <div class="bg-slate-50/90 rounded-xl p-2.5 border border-slate-200/70">
+                ${itemsHtml}
+              </div>
             </div>
 
-            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
-              <div class="flex flex-wrap gap-1.5">
-                ${store.tags.map(tag => `<span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">${tag}</span>`).join('')}
+            <div class="w-full flex items-center justify-between gap-2 pt-2 border-t border-slate-100">
+              <div class="text-xs font-bold text-slate-700">
+                ${state.items.length > 0
+                  ? `估計總計：<span class="text-sm font-extrabold ${isCheapest ? 'text-emerald-600' : 'text-slate-900'}">$${total.toLocaleString()}</span> <span class="text-[10px] font-normal text-slate-500">(${availableCount}/${state.items.length}項)</span>`
+                  : `<span class="text-slate-400 font-normal">未輸入清單</span>`
+                }
               </div>
-              <span class="text-xs font-bold ${isSelected ? 'text-accent-600' : 'text-slate-400'}">
-                ${isSelected ? '✅ 目前選定' : '點擊選擇 →'}
+              <span class="text-xs font-bold shrink-0 ${isSelected ? 'text-accent-600' : 'text-slate-400'}">
+                ${isSelected ? '✅ 已選定' : '選擇 →'}
               </span>
             </div>
           </button>
@@ -1822,9 +2270,11 @@
 
     function renderStep3RouteGuide() {
       const store = getActiveStore();
-      document.getElementById('step3-store-name').textContent = store.name;
+      const storeB = state.isDualStore && state.secondaryStoreId ? getStoreById(state.secondaryStoreId) : null;
+      document.getElementById('step3-store-name').textContent = storeB
+        ? `【雙店聯買】① ${store.name} → ② ${storeB.name}`
+        : store.name;
 
-      // 公車提醒橫幅
       const busBanner = document.getElementById('bus-reminder-banner');
       if (state.transportId === 'bus') {
         busBanner.classList.remove('hidden');
@@ -1833,8 +2283,52 @@
       }
 
       const container = document.getElementById('picking-timeline-container');
-      const order = ['normal', 'heavy', 'frozen'];
 
+      if (storeB) {
+        const { groupA, groupB } = assignItemsToDualStores(store, storeB);
+        const renderGroupList = (items) => items.length === 0
+          ? `<p class="text-xs text-slate-400 italic py-1">此站無分配商品</p>`
+          : `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2">
+              ${items.map(item => `
+                <button type="button" onclick="toggleItemCheckedFromTimeline('${item.id}')"
+                  class="flex items-center justify-between p-2.5 rounded-xl border text-left transition-all ${item.checked ? 'bg-emerald-50/80 border-emerald-300 text-slate-400 line-through' : 'bg-white border-slate-200 hover:border-brand-300 text-slate-800'}">
+                  <span class="text-xs font-bold flex items-center gap-2">
+                    <span>${item.checked ? '✅' : '⬜'}</span>
+                    <span>${escapeHtml(item.name)}</span>
+                  </span>
+                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600 no-underline">×${item.qty}</span>
+                </button>
+              `).join('')}
+            </div>`;
+
+        container.innerHTML = `
+          <div class="relative">
+            <span class="absolute -left-[33px] sm:-left-[41px] top-1 w-6 h-6 rounded-full bg-indigo-600 text-white text-xs font-extrabold flex items-center justify-center shadow-xs">1</span>
+            <div class="p-4 rounded-2xl border border-indigo-300 bg-indigo-50/50 text-indigo-950">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-bold text-sm sm:text-base">🏪 第一站：${store.name}</h3>
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-white">${groupA.length} 項</span>
+              </div>
+              <p class="text-xs opacity-80 mt-1">建議先去這站買齊食品與一般日用品（冷凍品結帳前最後拿）。</p>
+              ${renderGroupList(groupA)}
+            </div>
+          </div>
+          <div class="relative">
+            <span class="absolute -left-[33px] sm:-left-[41px] top-1 w-6 h-6 rounded-full bg-amber-500 text-white text-xs font-extrabold flex items-center justify-center shadow-xs">2</span>
+            <div class="p-4 rounded-2xl border border-amber-300 bg-amber-50/50 text-amber-950">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-bold text-sm sm:text-base">🏬 第二站：${storeB.name}</h3>
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-white">${groupB.length} 項</span>
+              </div>
+              <p class="text-xs opacity-80 mt-1">再繞去採買美妝洗護或五金類商品，買完直接返校！</p>
+              ${renderGroupList(groupB)}
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const order = ['normal', 'heavy', 'frozen'];
       container.innerHTML = order.map((attrKey, idx) => {
         const attr = ATTRIBUTES[attrKey];
         const groupItems = state.items.filter(i => (i.attr || 'normal') === attrKey);
@@ -1873,7 +2367,7 @@
     }
 
     // ==========================================
-    // 9. 第四步功能：即時 GPS 導航、1km 防漏警戒圈與核對清單
+    // 9. 第四步功能：即時 GPS 導航、「返校 1km」防漏警戒圈與完成採買
     // ==========================================
     function startImmediateGpsTracking() {
       const dot = document.getElementById('header-gps-dot');
@@ -1936,7 +2430,7 @@
       if (gpsState.status === 'active') {
         hwStatus.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span> 即時 GPS 座標追蹤中`;
         accBadge.textContent = `精準度：±${gpsState.accuracy} 公尺`;
-        guidance.textContent = `目前座標：${gpsState.lat.toFixed(5)}, ${gpsState.lng.toFixed(5)}。進入目標賣場 1 公里內將自動檢查未買清單。`;
+        guidance.textContent = `目前座標：${gpsState.lat.toFixed(5)}, ${gpsState.lng.toFixed(5)}。返校進入「${getActiveCampus().shortName}」1 公里內將自動檢查未買清單。`;
       } else if (gpsState.status === 'error') {
         hwStatus.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span> GPS 定位權限未開啟或訊號受阻`;
         accBadge.textContent = `精準度：無法取得`;
@@ -1945,8 +2439,10 @@
     }
 
     function renderStep4PracticalMode() {
+      const campus = getActiveCampus();
       const store = getActiveStore();
-      document.getElementById('map-target-store-name').textContent = store.name;
+      document.getElementById('map-campus-desc-name').textContent = campus.name;
+      document.getElementById('map-target-campus-name').textContent = campus.name;
       document.getElementById('google-maps-link').href = `https://www.google.com/maps/dir/?api=1&destination=${store.lat},${store.lng}&travelmode=driving`;
 
       initOrUpdateLeafletMap();
@@ -1956,12 +2452,12 @@
     }
 
     function initOrUpdateLeafletMap() {
-      const store = getActiveStore();
-      const centerLat = gpsState.lat || store.lat;
-      const centerLng = gpsState.lng || store.lng;
+      const campus = getActiveCampus();
+      const centerLat = gpsState.lat || campus.lat;
+      const centerLng = gpsState.lng || campus.lng;
 
       if (!leafletMap) {
-        leafletMap = L.map('map').setView([centerLat, centerLng], 15);
+        leafletMap = L.map('map').setView([centerLat, centerLng], 14);
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
           maxZoom: 19,
           attribution: '&copy; OpenStreetMap'
@@ -1975,24 +2471,25 @@
 
     function updateMapMarkers() {
       if (!leafletMap) return;
+      const campus = getActiveCampus();
       const store = getActiveStore();
 
-      // 目標賣場圖釘與 1 公里警戒圈
+      if (campusMarker) leafletMap.removeLayer(campusMarker);
       if (storeMarker) leafletMap.removeLayer(storeMarker);
       if (geofenceCircle) leafletMap.removeLayer(geofenceCircle);
 
-      const storeIcon = L.divIcon({
+      const campusIcon = L.divIcon({
         className: '',
         html: `<div style="width:20px;height:20px;background:#e11d48;border:3px solid #fff;border-radius:9999px;box-shadow:0 2px 6px rgba(0,0,0,0.35);"></div>`,
         iconSize: [20, 20],
         iconAnchor: [10, 10]
       });
 
-      storeMarker = L.marker([store.lat, store.lng], { icon: storeIcon })
+      campusMarker = L.marker([campus.lat, campus.lng], { icon: campusIcon })
         .addTo(leafletMap)
-        .bindPopup(`<strong>${store.name}</strong><br/>1km 防漏警戒中心`);
+        .bindPopup(`<strong>${campus.name}</strong><br/>返校 1km 防漏警戒中心`);
 
-      geofenceCircle = L.circle([store.lat, store.lng], {
+      geofenceCircle = L.circle([campus.lat, campus.lng], {
         radius: 1000,
         color: '#e11d48',
         weight: 2,
@@ -2000,7 +2497,17 @@
         fillOpacity: 0.12
       }).addTo(leafletMap);
 
-      // 使用者真實 GPS 藍點
+      const storeIcon = L.divIcon({
+        className: '',
+        html: `<div style="width:16px;height:16px;background:#f59e0b;border:2px solid #fff;border-radius:9999px;box-shadow:0 2px 5px rgba(0,0,0,0.3);"></div>`,
+        iconSize: [16, 16],
+        iconAnchor: [8, 8]
+      });
+
+      storeMarker = L.marker([store.lat, store.lng], { icon: storeIcon })
+        .addTo(leafletMap)
+        .bindPopup(`<strong>${store.name}</strong><br/>目標採買賣場`);
+
       if (gpsState.lat && gpsState.lng) {
         if (userMarker) leafletMap.removeLayer(userMarker);
         if (userAccuracyCircle) leafletMap.removeLayer(userAccuracyCircle);
@@ -2028,17 +2535,17 @@
 
     function recenterMap() {
       if (!leafletMap) return;
-      const store = getActiveStore();
+      const campus = getActiveCampus();
       if (gpsState.lat && gpsState.lng) {
-        const bounds = L.latLngBounds([[gpsState.lat, gpsState.lng], [store.lat, store.lng]]);
+        const bounds = L.latLngBounds([[gpsState.lat, gpsState.lng], [campus.lat, campus.lng]]);
         leafletMap.fitBounds(bounds.pad(0.25));
       } else {
-        leafletMap.setView([store.lat, store.lng], 15);
+        leafletMap.setView([campus.lat, campus.lng], 14);
       }
     }
 
     function updateGeofenceStatus() {
-      const store = getActiveStore();
+      const campus = getActiveCampus();
       const distDisplay = document.getElementById('live-distance-display');
       const statusPill = document.getElementById('geofence-status-pill');
       const alertBanner = document.getElementById('geofence-alert-banner');
@@ -2054,11 +2561,11 @@
         return;
       }
 
-      const meters = Math.round(calculateDistanceMeters(gpsState.lat, gpsState.lng, store.lat, store.lng));
+      const meters = Math.round(calculateDistanceMeters(gpsState.lat, gpsState.lng, campus.lat, campus.lng));
       distDisplay.textContent = meters >= 1000 ? `${(meters / 1000).toFixed(2)} 公里` : `${meters} 公尺`;
 
       if (meters <= 1000) {
-        statusPill.textContent = '🚨 已進入 1km 警戒圈';
+        statusPill.textContent = '🚨 已進入返校 1km 內';
         statusPill.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700';
 
         alertBanner.classList.remove('hidden');
@@ -2068,9 +2575,9 @@
             <div class="flex items-start gap-3">
               <span class="text-2xl">🚨</span>
               <div>
-                <h3 class="font-extrabold text-sm sm:text-base text-rose-800">防漏警報：您已進入「${store.name}」1 公里範圍內！</h3>
+                <h3 class="font-extrabold text-sm sm:text-base text-rose-800">返校防漏警報：您快回到「${campus.name}」了！</h3>
                 <p class="text-xs sm:text-sm text-rose-700 mt-1">
-                  目前仍有 <strong>${uncheckedItems.length} 項</strong>商品尚未購買：<span class="font-bold underline">${escapeHtml(uncheckedItems.map(i => i.name).join('、'))}</span>，離開前請記得確認！
+                  目前仍有 <strong>${uncheckedItems.length} 項</strong>商品尚未購買：<span class="font-bold underline">${escapeHtml(uncheckedItems.map(i => i.name).join('、'))}</span>，回家前別忘了買！
                 </p>
               </div>
             </div>
@@ -2082,13 +2589,13 @@
               <span class="text-2xl">🎉</span>
               <div>
                 <h3 class="font-extrabold text-sm sm:text-base text-emerald-800">太棒了！清單上的所有商品都已買齊！</h3>
-                <p class="text-xs text-emerald-700 mt-0.5">回程騎車上八卦山請留意載重平衡與行車安全。</p>
+                <p class="text-xs text-emerald-700 mt-0.5">點擊下方「✅ 完成採買」即可自動歸檔這次紀錄。</p>
               </div>
             </div>
           `;
         }
       } else {
-        statusPill.textContent = '📍 警戒圈外（>1km）';
+        statusPill.textContent = '📍 返校警戒圈外（>1km）';
         statusPill.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700';
         alertBanner.classList.add('hidden');
       }
@@ -2114,6 +2621,108 @@
       showToast('已重設所有商品為未購買狀態', 'info');
     }
 
+    function completeShopping() {
+      if (state.items.length === 0) {
+        showToast('目前清單是空的，已返回第一步', 'info');
+        goToStep(1);
+        return;
+      }
+      openCheckoutModal();
+    }
+
+    function openCheckoutModal() {
+      const checkedItems = state.items.filter(i => i.checked);
+      const uncheckedItems = state.items.filter(i => !i.checked);
+      const spentAmount = checkedItems.reduce((sum, i) => sum + (i.price * i.qty), 0);
+      const totalPlanned = calculateTotalAmount();
+      const budgetDiff = state.budget - spentAmount;
+      const store = getActiveStore();
+      const storeB = state.isDualStore && state.secondaryStoreId ? getStoreById(state.secondaryStoreId) : null;
+      const routeText = storeB ? `${store.name} → ${storeB.name}` : store.name;
+
+      const body = document.getElementById('checkout-summary-body');
+      body.innerHTML = `
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+            <div class="text-[11px] text-slate-500">本次已買總花費</div>
+            <div class="text-xl font-extrabold text-emerald-600 mt-0.5">$${spentAmount.toLocaleString()}</div>
+            <div class="text-[11px] text-slate-400">原清單總計 $${totalPlanned.toLocaleString()}</div>
+          </div>
+          <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+            <div class="text-[11px] text-slate-500">預算執行狀況</div>
+            <div class="text-base font-extrabold mt-0.5 ${budgetDiff >= 0 ? 'text-emerald-700' : 'text-rose-600'}">
+              ${budgetDiff >= 0 ? `省下 $${budgetDiff.toLocaleString()}` : `超支 $${Math.abs(budgetDiff).toLocaleString()}`}
+            </div>
+            <div class="text-[11px] text-slate-400">預算上限 $${state.budget.toLocaleString()}</div>
+          </div>
+        </div>
+
+        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 text-xs space-y-1">
+          <div><strong class="text-slate-700">買齊狀況：</strong>已買 ${checkedItems.length} / 總數 ${state.items.length} 項</div>
+          <div><strong class="text-slate-700">採買路線：</strong>${escapeHtml(routeText)}</div>
+        </div>
+
+        ${uncheckedItems.length > 0 ? `
+          <div class="bg-amber-50 p-3.5 rounded-xl border border-amber-300 space-y-2 text-xs">
+            <div class="font-bold text-amber-900">⚠️ 還有 ${uncheckedItems.length} 項商品還沒打勾：</div>
+            <p class="text-amber-800">${escapeHtml(uncheckedItems.map(i => i.name).join('、'))}</p>
+            <label class="flex items-center gap-2 pt-1 cursor-pointer font-bold text-amber-950">
+              <input type="checkbox" id="keep-unchecked-cb" checked class="w-4 h-4 accent-amber-600 rounded" />
+              <span>保留這些未買商品到下次的待買清單</span>
+            </label>
+          </div>
+        ` : `
+          <div class="bg-emerald-50 p-3 rounded-xl border border-emerald-200 text-xs font-bold text-emerald-800">
+            🎉 恭喜！清單上的所有商品都已全部買齊！
+          </div>
+        `}
+      `;
+
+      document.getElementById('checkout-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeCheckoutModal() {
+      document.getElementById('checkout-modal').classList.add('hidden');
+    }
+
+    function confirmCompleteShopping() {
+      const keepUncheckedCb = document.getElementById('keep-unchecked-cb');
+      const keepUnchecked = keepUncheckedCb ? keepUncheckedCb.checked : false;
+      const uncheckedItems = state.items.filter(i => !i.checked);
+      const checkedItems = state.items.filter(i => i.checked);
+      const itemsToArchive = checkedItems.length > 0 ? checkedItems : state.items;
+
+      const now = new Date();
+      const timeStr = `${now.getFullYear()}/${String(now.getMonth() + 1).padStart(2, '0')}/${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      const archiveTotal = itemsToArchive.reduce((sum, i) => sum + (i.price * i.qty), 0);
+
+      historyRecords.unshift({
+        id: 'hist_' + Date.now(),
+        timestamp: timeStr,
+        campusName: getActiveCampus().name,
+        totalAmount: archiveTotal,
+        items: JSON.parse(JSON.stringify(itemsToArchive))
+      });
+      saveHistoryToStorage();
+
+      state.items = keepUnchecked ? JSON.parse(JSON.stringify(uncheckedItems)) : [];
+      state.isDualStore = false;
+      state.secondaryStoreId = null;
+      saveToStorage();
+
+      closeCheckoutModal();
+      dismissOcrInsuranceBanner();
+      renderAll();
+      goToStep(1);
+      showToast(
+        keepUnchecked && uncheckedItems.length > 0
+          ? `🎉 已歸檔！並保留 ${uncheckedItems.length} 項未買商品於清單`
+          : '🎉 已完成採買並自動歸檔至歷史紀錄！',
+        'success'
+      );
+    }
+
     function renderPracticalChecklist() {
       const container = document.getElementById('practical-checklist-container');
       const totalItems = state.items.length;
@@ -2133,11 +2742,11 @@
         return;
       }
 
-      // 未買的排前面，已買的排後面
       const sorted = [...state.items].sort((a, b) => Number(a.checked) - Number(b.checked));
 
       container.innerHTML = sorted.map(item => {
         const attrInfo = ATTRIBUTES[item.attr] || ATTRIBUTES.normal;
+        const badge = renderPriceSourceBadge(item.priceSource);
         return `
           <button type="button" onclick="toggleChecklistItem('${item.id}')"
             class="w-full flex items-center justify-between gap-3 p-3.5 rounded-xl border text-left transition-all ${item.checked ? 'bg-slate-50 border-slate-200 opacity-65' : 'bg-white hover:bg-brand-50/30 border-slate-200 shadow-2xs'}">
@@ -2146,8 +2755,9 @@
                 ${item.checked ? '✓' : ''}
               </span>
               <div class="min-w-0">
-                <div class="font-bold text-sm truncate ${item.checked ? 'line-through text-slate-400' : 'text-slate-800'}">
-                  ${escapeHtml(item.name)}
+                <div class="font-bold text-sm truncate flex items-center ${item.checked ? 'line-through text-slate-400' : 'text-slate-800'}">
+                  <span>${escapeHtml(item.name)}</span>
+                  ${badge}
                 </div>
                 <div class="text-[11px] text-slate-400 mt-0.5 flex items-center gap-1.5">
                   <span>${attrInfo.icon} ${attrInfo.label}</span>
@@ -2165,7 +2775,7 @@
     }
 
     // ==========================================
-    // 10. 泛稱收據 OCR 辨識、同義詞比對與誤判保險提示橫幅
+    // 10. 泛稱收據 OCR 辨識、自動抓價並記憶「個人歷史成交價」
     // ==========================================
     function closeOcrPanel() {
       document.getElementById('ocr-panel').classList.add('hidden');
@@ -2191,6 +2801,10 @@
         const item = state.items.find(i => i.id === id);
         if (item && item.checked) {
           item.checked = false;
+          if (lastOcrCheckSession.previousPrices && lastOcrCheckSession.previousPrices[id] !== undefined) {
+            item.price = lastOcrCheckSession.previousPrices[id].price;
+            item.priceSource = lastOcrCheckSession.previousPrices[id].priceSource;
+          }
           restoredCount++;
         }
       });
@@ -2198,18 +2812,33 @@
       const restoredNames = [...lastOcrCheckSession.itemNames];
       lastOcrCheckSession.itemIds = [];
       lastOcrCheckSession.itemNames = [];
+      lastOcrCheckSession.previousPrices = {};
 
       dismissOcrInsuranceBanner();
       saveToStorage();
       renderPracticalChecklist();
+      renderBudgetSection();
+      updateHeaderBadges();
       updateGeofenceStatus();
       updateMobileBottomBar();
-      showToast(`已一鍵復原 ${restoredCount} 項商品（${restoredNames.join('、')}）為未購買狀態`, 'info');
+      showToast(`已一鍵復原 ${restoredCount} 項商品（${restoredNames.join('、')}）`, 'info');
+    }
+
+    function extractPriceFromLine(line) {
+      const matches = line.match(/(?:\$|NT\$?\s*)?(\d{2,4})(?:\s*元|\s*TX|\s*T)?\s*$/i) ||
+                      line.match(/[\s\t]+(\d{2,4})(?:\s|$)/);
+      if (matches) {
+        const p = parseInt(matches[1], 10);
+        if (p >= 10 && p <= 5000) return p;
+      }
+      return null;
     }
 
     function matchAndCheckItemsFromText(ocrText) {
+      const lines = ocrText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
       const cleanOcr = ocrText.replace(/\s+/g, '').toLowerCase();
       const newlyCheckedItems = [];
+      const previousPrices = {};
 
       state.items.forEach(item => {
         if (item.checked) return;
@@ -2232,7 +2861,16 @@
           }
         });
 
-        let isMatch = candidateTerms.some(term => term.length >= 2 && cleanOcr.includes(term));
+        let matchedLine = null;
+        for (const line of lines) {
+          const cleanLine = line.replace(/\s+/g, '').toLowerCase();
+          if (candidateTerms.some(term => term.length >= 2 && cleanLine.includes(term))) {
+            matchedLine = line;
+            break;
+          }
+        }
+
+        let isMatch = Boolean(matchedLine) || candidateTerms.some(term => term.length >= 2 && cleanOcr.includes(term));
 
         if (!isMatch && baseName.length >= 2) {
           for (let i = 0; i <= baseName.length - 2; i++) {
@@ -2245,7 +2883,19 @@
         }
 
         if (isMatch) {
+          previousPrices[item.id] = { price: item.price, priceSource: item.priceSource };
           item.checked = true;
+
+          if (matchedLine) {
+            const extractedPrice = extractPriceFromLine(matchedLine);
+            if (extractedPrice) {
+              item.price = extractedPrice;
+              item.priceSource = 'receipt';
+              receiptPriceMemory[fullNameClean] = extractedPrice;
+              saveReceiptPricesToStorage();
+            }
+          }
+
           newlyCheckedItems.push(item);
         }
       });
@@ -2253,11 +2903,13 @@
       if (newlyCheckedItems.length > 0) {
         saveToStorage();
         renderPracticalChecklist();
+        renderBudgetSection();
+        updateHeaderBadges();
         updateGeofenceStatus();
         updateMobileBottomBar();
       }
 
-      return newlyCheckedItems;
+      return { newlyCheckedItems, previousPrices };
     }
 
     async function handleReceiptUpload(event) {
@@ -2285,7 +2937,7 @@
             if (m.status === 'recognizing text') {
               const pct = Math.round(m.progress * 100);
               progressBar.style.width = `${Math.max(20, pct)}%`;
-              statusTitle.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin text-brand-600"></i> 正在辨識收據明細文字... (${pct}%)`;
+              statusTitle.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin text-brand-600"></i> 正在辨識收據明細與價格... (${pct}%)`;
             }
           }
         });
@@ -2299,21 +2951,22 @@
         resultBox.classList.remove('hidden');
         rawTextEl.textContent = text.trim() || '(未能從照片中辨識出清晰文字，請對準明細並保持光線充足後重拍)';
 
-        const matchedItems = matchAndCheckItemsFromText(text);
-        if (matchedItems.length > 0) {
-          const matchedNames = matchedItems.map(i => i.name);
+        const { newlyCheckedItems, previousPrices } = matchAndCheckItemsFromText(text);
+        if (newlyCheckedItems.length > 0) {
+          const matchedNames = newlyCheckedItems.map(i => `${i.name}($${i.price})`);
 
           lastOcrCheckSession = {
-            itemIds: matchedItems.map(i => i.id),
+            itemIds: newlyCheckedItems.map(i => i.id),
             itemNames: matchedNames,
+            previousPrices,
             rawText: text
           };
           insuranceItemsEl.textContent = matchedNames.join('、');
           insuranceBanner.classList.remove('hidden');
           panel.classList.add('hidden');
 
-          matchSummaryEl.innerHTML = `已透過泛稱同義詞庫自動劃掉 <strong>${matchedItems.length}</strong> 項已購商品：<br/><span class="font-bold underline">${escapeHtml(matchedNames.join('、'))}</span>`;
-          showToast(`🎉 收據比對成功！已自動劃掉 ${matchedItems.length} 項商品`, 'success');
+          matchSummaryEl.innerHTML = `已自動劃掉 <strong>${newlyCheckedItems.length}</strong> 項商品並更新記憶價格：<br/><span class="font-bold underline">${escapeHtml(matchedNames.join('、'))}</span>`;
+          showToast(`🎉 收據比對成功！已自動劃掉 ${newlyCheckedItems.length} 項並記憶價格`, 'success');
         } else {
           insuranceBanner.classList.add('hidden');
           matchSummaryEl.textContent = '收據文字中未偵測到與目前「待購買清單」相符的品名，您也可以直接點擊下方清單手動打勾。';
@@ -2321,7 +2974,7 @@
         }
       } catch (err) {
         console.error('OCR 辨識錯誤:', err);
-        statusTitle.innerHTML = `<i data-lucide="alert-circle" class="w-4 h-4 text-rose-600"></i> 收據辨識發生錯誤，請確認網路連線正常（首次需下載繁中語言包）或手動勾選。`;
+        statusTitle.innerHTML = `<i data-lucide="alert-circle" class="w-4 h-4 text-rose-600"></i> 收據辨識發生錯誤，請確認網路連線正常或手動勾選。`;
         showToast('OCR 辨識失敗，請檢查網路連線後重試', 'error');
       } finally {
         event.target.value = '';
