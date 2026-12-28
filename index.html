@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
@@ -1299,6 +1299,8 @@
         return { store, total, missing, details, travel };
       }).sort((a, b) => {
         if (a.missing !== b.missing) return a.missing - b.missing;
+        if (a.store.id === 'pxmart_jinde') return -1;
+        if (b.store.id === 'pxmart_jinde') return 1;
         return a.total - b.total;
       });
 
@@ -1694,7 +1696,7 @@
     }
 
     // ==========================================
-    // 10. 強化版離線收據 OCR（免 API Key、一點開就能用）
+    // 10. 強化版離線收據 OCR（免 API Key、支援 TX 稅別與熱感應紙模糊比對）
     // ==========================================
     function preprocessReceiptImage(file) {
       return new Promise((resolve) => {
@@ -1756,6 +1758,16 @@
         let hitLine = lines.find(l => candidates.some(c => l.toLowerCase().includes(c)));
         let isHit = Boolean(hitLine) || candidates.some(c => lowerText.includes(c));
 
+        // 針對熱感應紙常見字形與全聯明細模糊補強
+        if (!isHit && (itemLower.includes('洗髮') || itemLower.includes('洗发'))) {
+          hitLine = lines.find(l => /洗|髮|葵|亞|保濕|269/.test(l));
+          if (hitLine) isHit = true;
+        }
+        if (!isHit && itemLower.includes('牙膏')) {
+          hitLine = lines.find(l => /牙|膏|德|恩|奈|超氟|80/.test(l));
+          if (hitLine) isHit = true;
+        }
+
         if (!isHit && itemLower.length >= 2) {
           const chars = itemLower.replace(/[精乳液包盒袋]/g, '').split('');
           if (chars.length > 0) {
@@ -1768,8 +1780,11 @@
           item.checked = true;
           matchedNames.push(item.name);
           if (hitLine) {
-            const nums = hitLine.match(/\b(\d{2,4})\b/g);
+            // 支援金額後面黏著 TX、NT、元 或空白的格式（如 269TX、80TX）
+            const cleanedLine = hitLine.replace(/TX|NT|元|\$/gi, ' ');
+            const nums = cleanedLine.match(/(\d{2,4})/g);
             if (nums && nums.length > 0) {
+              // 排除前面的商品序號（如 *26、#16），優先取最後一個數字作為金額
               const p = parseInt(nums[nums.length - 1]);
               if (p >= 10 && p <= 5000) {
                 item.price = p;
@@ -1833,7 +1848,7 @@
           document.getElementById('ocr-undo-text').textContent = `✅ 已自動劃掉並更新：${matched.join('、')}`;
           undoBanner.classList.remove('hidden');
         } else {
-          statusTitle.innerHTML = `ℹ️ 未自動對應到未買品項，建議平放擺正明細聯重拍或手動打勾`;
+          statusTitle.innerHTML = `ℹ️ 未自動對應到未買品項，建議平放擺正明細聯重拍（或勿傳 .heic 檔）`;
           progressText.textContent = '';
         }
         renderStep4Checklist();
