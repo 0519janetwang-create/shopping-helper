@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>彰師大 - 生活採買助手</title>
+  <title>智慧生活採買助手</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -81,8 +81,8 @@
           <i data-lucide="shopping-bag" class="w-5 h-5 text-amber-300"></i>
         </div>
         <div>
-          <h1 class="text-lg sm:text-xl font-black tracking-tight">彰師大 - 生活採買助手</h1>
-          <p class="text-[11px] sm:text-xs text-teal-100/90">行前預算規劃 · 10家通路比價 · 返校1km推播 · 收據記價</p>
+          <h1 class="text-lg sm:text-xl font-black tracking-tight">智慧生活採買助手</h1>
+          <p class="text-[11px] sm:text-xs text-teal-100/90">行前預算規劃 · 定位周邊比價 · 返家1km推播 · 收據記價</p>
         </div>
       </div>
 
@@ -95,7 +95,7 @@
           <span id="gps-pill-text">GPS 連線中...</span>
         </button>
         <div id="header-campus-badge" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-teal-900/50 border border-white/15 font-bold">
-          ⛰️ 寶山校區
+          📍 定位已鎖定
         </div>
       </div>
     </div>
@@ -137,32 +137,28 @@
               <div class="w-8 h-8 rounded-lg bg-brand-50 text-brand-600 flex items-center justify-center">
                 <i data-lucide="map-pin" class="w-4 h-4"></i>
               </div>
-              <h2 class="font-bold text-slate-800 text-sm sm:text-base">出發／返校校區設定</h2>
+              <h2 class="font-bold text-slate-800 text-sm sm:text-base">自動定位出發／返家點</h2>
             </div>
-            <span class="text-[11px] px-2 py-0.5 rounded-full bg-brand-50 text-brand-700 font-bold border border-brand-100">1km 返校防漏中心</span>
+            <span class="text-[11px] px-2 py-0.5 rounded-full bg-brand-50 text-brand-700 font-bold border border-brand-100">1km 返家防漏中心</span>
           </div>
 
-          <div class="grid grid-cols-2 gap-2.5">
-            <button type="button" onclick="selectCampus('baoshan')" id="btn-campus-baoshan" class="campus-btn p-3 rounded-xl border-2 text-left transition-all">
-              <div class="flex items-center justify-between">
-                <span class="font-bold text-sm">⛰️ 寶山校區</span>
-                <i data-lucide="check-circle-2" class="w-4 h-4 check-icon"></i>
+          <div class="flex items-center justify-between p-3 rounded-xl border-2 border-brand-600 bg-brand-50/40">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+              <div>
+                <div class="font-bold text-sm text-slate-800">GPS 即時定位已鎖定</div>
+                <p class="text-[11px] text-slate-500">系統將自動搜尋您附近的最佳採買通路</p>
               </div>
-              <p class="text-[11px] text-slate-500 mt-1">師大路2號 · 預設校區</p>
-            </button>
-            <button type="button" onclick="selectCampus('jinde')" id="btn-campus-jinde" class="campus-btn p-3 rounded-xl border-2 text-left transition-all">
-              <div class="flex items-center justify-between">
-                <span class="font-bold text-sm">🏫 進德校區</span>
-                <i data-lucide="check-circle-2" class="w-4 h-4 check-icon hidden"></i>
-              </div>
-              <p class="text-[11px] text-slate-500 mt-1">進德路1號 · 校本部</p>
+            </div>
+            <button type="button" onclick="initGPS()" class="px-2.5 py-1.5 rounded-lg bg-white border border-brand-200 text-brand-700 text-[11px] font-bold hover:bg-brand-50">
+              重新定位
             </button>
           </div>
           <div id="campus-address-box" class="bg-slate-50 rounded-xl p-2.5 border border-slate-100 text-xs text-slate-600 flex items-start gap-2">
             <i data-lucide="navigation" class="w-3.5 h-3.5 mt-0.5 text-brand-600 shrink-0"></i>
             <div>
-              <div id="campus-address-text" class="font-bold text-slate-700">500彰化縣彰化市桃源里師大路2號（彰師大寶山校區）</div>
-              <div id="campus-coord-text" class="text-[11px] text-slate-400">校區座標：24.0666, 120.5583</div>
+              <div id="campus-address-text" class="font-bold text-slate-700">500彰化縣彰化市桃源里師大路2號周邊</div>
+              <div id="campus-coord-text" class="text-[11px] text-slate-400">目前座標：24.0666, 120.5583</div>
             </div>
           </div>
         </div>
@@ -310,8 +306,8 @@
           <div class="flex items-center gap-2">
             <span class="text-xl">🎯</span>
             <div>
-              <h2 class="font-extrabold text-slate-800 text-sm sm:text-base">預算最佳化排程（掃描彰師大周邊 10 大通路）</h2>
-              <p class="text-[11px] text-slate-500">依您本次清單與預算上限，自動比較「最省單店」vs.「跨店聯買分工」</p>
+              <h2 class="font-extrabold text-slate-800 text-sm sm:text-base">依定位查找附近最適合店家（周邊 10 大通路）</h2>
+              <p class="text-[11px] text-slate-500">依據您的目前定位與預算上限，自動比較「最省單店」vs.「跨店聯買分工」</p>
             </div>
           </div>
           <div id="optimizer-budget-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-white border border-slate-200"></div>
@@ -408,13 +404,13 @@
           <div>
             <h2 class="font-bold text-slate-800 text-sm sm:text-base flex items-center gap-2">
               <i data-lucide="radar" class="w-5 h-5 text-rose-500"></i>
-              即時 GPS 導航與「返校 1 公里」防漏警戒圈
+              即時 GPS 導航與「返家 1 公里」防漏警戒圈
             </h2>
-            <p class="text-[11px] text-slate-500">紅色圓圈為您的返校校區 1km 範圍；回家前進入圈內仍有未買商品將同步觸發彈窗與手機推播通知</p>
+            <p class="text-[11px] text-slate-500">紅色圓圈為您的定位返家點 1km 範圍；回家前進入圈內仍有未買商品將同步觸發彈窗與手機推播通知</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <button type="button" onclick="testGeofencePopup()" class="text-xs px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold">
-              🚨 測試提醒
+              🚨 預覽防漏提醒
             </button>
             <button type="button" onclick="recenterMap()" class="text-xs px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold">
               🎯 置中
@@ -575,9 +571,9 @@
         🚨
       </div>
       <div class="space-y-1.5">
-        <h3 class="text-lg font-extrabold text-rose-700">返校防漏提醒！</h3>
+        <h3 class="text-lg font-extrabold text-rose-700">返家防漏提醒！</h3>
         <p id="geofence-popup-text" class="text-sm text-slate-700 leading-relaxed">
-          您已進入校區 1 公里範圍內，回家前還有未購買的商品喔！
+          您已進入返家定位點 1 公里範圍內，回家前還有未購買的商品喔！
         </p>
       </div>
       <div id="geofence-popup-items" class="bg-rose-50 rounded-xl p-3 border border-rose-200 text-xs font-bold text-rose-800"></div>
@@ -604,20 +600,20 @@
     const CAMPUSES = {
       baoshan: {
         id: 'baoshan',
-        name: '彰師大寶山校區',
-        short: '寶山校區',
-        icon: '⛰️',
-        address: '500彰化縣彰化市桃源里師大路2號（彰師大寶山校區）',
+        name: '目前出發／返家定位點',
+        short: '定位已鎖定',
+        icon: '📍',
+        address: '500彰化縣彰化市桃源里師大路2號周邊',
         lat: 24.0666,
         lng: 120.5583,
         hillFactor: 1.28
       },
       jinde: {
         id: 'jinde',
-        name: '彰師大進德校區',
-        short: '進德校區',
-        icon: '🏫',
-        address: '500彰化縣彰化市進德路1號（彰師大進德校區）',
+        name: '目前出發／返家定位點',
+        short: '定位已鎖定',
+        icon: '📍',
+        address: '500彰化縣彰化市進德路1號周邊',
         lat: 24.0819,
         lng: 120.5588,
         hillFactor: 1.0
@@ -632,6 +628,13 @@
     ];
 
     const STORES = [
+      {
+        id: 'familymart_changhua', name: '全家便利商店 彰化師大店', short: '全家便利商店',
+        lat: 24.0682, lng: 120.5565,
+        categories: ['food', 'frozen', 'daily', 'beauty'],
+        multipliers: { food: 1.02, frozen: 1.0, daily: 1.03, beauty: 1.05 },
+        note: '離定位點最近，24小時隨時可補貨'
+      },
       {
         id: 'pxmart_jinde', name: '全聯福利中心 彰化進德店', short: '全聯進德',
         lat: 24.0825, lng: 120.5559,
@@ -819,7 +822,7 @@
         const perm = await Notification.requestPermission();
         updateNotifyButtonUI();
         if (perm === 'granted') {
-          sendSystemNotification('彰師大 - 生活採買助手', '✅ 通知已開啟！進入校區 1km 內若有未買商品將自動提醒您。');
+          sendSystemNotification('智慧生活採買助手', '✅ 通知已開啟！進入返家點 1km 內若有未買商品將自動提醒您。');
         }
       } catch (e) {}
     }
@@ -975,20 +978,8 @@
 
     function renderStep1CampusUI() {
       const campus = getActiveCampus();
-      ['baoshan', 'jinde'].forEach(id => {
-        const btn = document.getElementById(`btn-campus-${id}`);
-        const icon = btn.querySelector('.check-icon');
-        if (id === campus.id) {
-          btn.className = 'campus-btn p-3 rounded-xl border-2 border-brand-600 bg-brand-50/50 text-left transition-all';
-          icon.classList.remove('hidden');
-          icon.classList.add('text-brand-600');
-        } else {
-          btn.className = 'campus-btn p-3 rounded-xl border-2 border-slate-200 bg-white text-left transition-all';
-          icon.classList.add('hidden');
-        }
-      });
       document.getElementById('campus-address-text').textContent = campus.address;
-      document.getElementById('campus-coord-text').textContent = `校區座標：${campus.lat}, ${campus.lng}`;
+      document.getElementById('campus-coord-text').textContent = `目前座標：${campus.lat}, ${campus.lng}`;
       document.getElementById('header-campus-badge').textContent = `${campus.icon} ${campus.short}`;
     }
 
@@ -1299,8 +1290,8 @@
         return { store, total, missing, details, travel };
       }).sort((a, b) => {
         if (a.missing !== b.missing) return a.missing - b.missing;
-        if (a.store.id === 'pxmart_jinde') return -1;
-        if (b.store.id === 'pxmart_jinde') return 1;
+        if (a.store.id === 'familymart_changhua') return -1;
+        if (b.store.id === 'familymart_changhua') return 1;
         return a.total - b.total;
       });
 
@@ -1599,7 +1590,7 @@
 
       campusMarker = L.circleMarker([campus.lat, campus.lng], {
         radius: 8, fillColor: '#e11d48', color: '#fff', weight: 2, fillOpacity: 1
-      }).addTo(mapInstance).bindPopup(`🏠 返校終點：${campus.name}`);
+      }).addTo(mapInstance).bindPopup(`🏠 返家定位點`);
 
       campusCircle = L.circle([campus.lat, campus.lng], {
         radius: 1000, color: '#e11d48', fillColor: '#f43f5e', fillOpacity: 0.1, weight: 2, dashArray: '6,6'
@@ -1642,11 +1633,11 @@
       const campus = getActiveCampus();
       const unchecked = state.items.filter(i => !i.checked);
       const listText = unchecked.length > 0 ? unchecked.map(i => i.name).join('、') : '（目前無未買商品，此為測試提醒）';
-      const bodyText = `您距離「${campus.name}」不到 1 公里，尚未購買：${listText}`;
-      document.getElementById('geofence-popup-text').textContent = `【測試提醒】您距離「${campus.name}」不到 1 公里，回家前還有未購買的商品喔！`;
+      const bodyText = `您距離返家定位點不到 1 公里，尚未購買：${listText}`;
+      document.getElementById('geofence-popup-text').textContent = `您距離返家定位點不到 1 公里，回家前還有未購買的商品喔！`;
       document.getElementById('geofence-popup-items').textContent = listText;
       document.getElementById('geofence-popup-modal').classList.remove('hidden');
-      sendSystemNotification('🚨 返校防漏提醒！', bodyText);
+      sendSystemNotification('🚨 返家防漏提醒！', bodyText);
     }
 
     function updateGeofenceStatus() {
@@ -1654,7 +1645,7 @@
       const distDisplay = document.getElementById('live-distance-display');
       const alertBanner = document.getElementById('geofence-alert-banner');
       if (document.getElementById('live-campus-label')) {
-        document.getElementById('live-campus-label').textContent = `目前距離返校終點「${campus.name}」`;
+        document.getElementById('live-campus-label').textContent = `目前距離返家定位點`;
       }
 
       if (gpsState.lat === null) {
@@ -1679,16 +1670,16 @@
         if (alertBanner) {
           alertBanner.className = 'rounded-2xl p-4 sm:p-5 border-2 border-rose-500 bg-rose-50 text-rose-900 pulse-border';
           alertBanner.classList.remove('hidden');
-          alertBanner.innerHTML = `<div class="font-bold text-sm">🚨 您已進入「${escapeHtml(campus.short)}」1 公里範圍內！尚有 <strong>${unchecked.length}</strong> 項未購買：${escapeHtml(listStr)}</div>`;
+          alertBanner.innerHTML = `<div class="font-bold text-sm">🚨 您已進入返家定位點 1 公里範圍內！尚有 <strong>${unchecked.length}</strong> 項未購買：${escapeHtml(listStr)}</div>`;
         }
 
         if (!gpsState.hasAlertedGeofence) {
           gpsState.hasAlertedGeofence = true;
-          const msg = `您距離「${campus.name}」僅約 ${meters} 公尺，回家前還有 ${unchecked.length} 項商品還沒買！`;
+          const msg = `您距離返家定位點僅約 ${meters} 公尺，回家前還有 ${unchecked.length} 項商品還沒買！`;
           document.getElementById('geofence-popup-text').textContent = msg;
           document.getElementById('geofence-popup-items').textContent = listStr;
           document.getElementById('geofence-popup-modal').classList.remove('hidden');
-          sendSystemNotification('🚨 返校防漏提醒！', `${msg}（${listStr}）`);
+          sendSystemNotification('🚨 返家防漏提醒！', `${msg}（${listStr}）`);
         }
       } else if (alertBanner) {
         alertBanner.classList.add('hidden');
